@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ink: #e4e8ee;
+  --muted: #a3adbb;
+  --faint: #7d8898;
+  --line: #2f353e;
+  --line-soft: #272c34;
+  --line-strong: #47515e;
+  --page: #121417;
+  --panel: #1b1f24;
+  --panel-soft: #22272e;
+  --blue: #6aa6ff;
+  --blue-dark: #9cc4ff;
+  --blue-tint: #1c2940;
+  --ok: #6dcc8d;
+  --warn: #e3a64e;
+  --err: #ff7b6e;
+  --wood: #4a3e2e;
+  --shadow: rgb(0 0 0 / 45%);
+  --measure: 40rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.55;
+}
+
+a {
+  color: var(--blue);
+}
+a:hover {
+  color: var(--blue-dark);
+}
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+code {
+  font-family: var(--mono);
+}
+
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.status {
+  color: var(--faint);
+  font-size: 0.875rem;
+}

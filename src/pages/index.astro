@@ -1,24 +1,31 @@
 ---
-const title = "jopast.io";
+import Site from "../layouts/Site.astro";
+
+const tools = [
+  {
+    name: "Molding Profile Designer",
+    description: "Design wooden molding profiles and print full-size templates.",
+    href: "https://github.com/jpstroop/molding_designer",
+  },
+];
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <style>
-      body {
-        font-family: system-ui, sans-serif;
-        max-width: 36rem;
-        margin: 4rem auto;
-        padding: 0 1rem;
-        line-height: 1.5;
-      }
-    </style>
-  </head>
-  <body>
-    <h1>{title}</h1>
-    <p>Woodworking tools for the browser. Coming soon.</p>
-  </body>
-</html>
+<Site>
+  <h1>Woodworking tools and notes</h1>
+  <p>Browser tools for planning work at the bench.</p>
+
+  <h2>Tools</h2>
+  <ul class="cards">
+    {
+      tools.map((tool) => (
+        <li class="card">
+          <h3>
+            <a href={tool.href}>{tool.name}</a>
+          </h3>
+          <p>{tool.description}</p>
+          <span class="status">Coming to this site soon.</span>
+        </li>
+      ))
+    }
+  </ul>
+</Site>
