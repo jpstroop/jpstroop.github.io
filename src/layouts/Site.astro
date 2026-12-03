@@ -3,9 +3,10 @@ import "../styles/site.css";
 
 interface Props {
   title?: string;
+  wide?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, wide = false } = Astro.props;
 const name = "jopast.io";
 ---
 
@@ -17,7 +18,7 @@ const name = "jopast.io";
     <title>{title === undefined ? name : `${title} · ${name}`}</title>
   </head>
   <body>
-    <main>
+    <main class:list={[{ wide }]}>
       <slot />
     </main>
   </body>

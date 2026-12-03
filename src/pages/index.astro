@@ -5,7 +5,7 @@ const tools = [
   {
     name: "Molding Profile Designer",
     description: "Design wooden molding profiles and print full-size templates.",
-    href: "https://github.com/jpstroop/molding_designer",
+    href: "/molding-designer/",
   },
 ];
 ---
@@ -23,9 +23,33 @@ const tools = [
             <a href={tool.href}>{tool.name}</a>
           </h3>
           <p>{tool.description}</p>
-          <span class="status">Coming to this site soon.</span>
         </li>
       ))
     }
   </ul>
 </Site>
+
+<style>
+.cards {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+</style>
