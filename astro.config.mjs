@@ -4,4 +4,8 @@ import react from "@astrojs/react";
 export default defineConfig({
   site: "https://jopast.io",
   integrations: [react()],
+  redirects: {
+    "/": "/dtaw/",
+    "/molding-designer": "/dtaw/molding-designer/",
+  },
 });
