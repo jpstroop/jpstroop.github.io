@@ -1,0 +1,123 @@
+---
+import Bibliography from "../../../layouts/Bibliography.astro";
+import type { Source } from "../../../layouts/Bibliography.astro";
+
+const sources: ReadonlyArray<Source> = [
+  {
+    citation:
+      "Anderson, Bill. “How to Restore Antique Beading Planes.” <em>Wood and Shop</em>, September 10, 2015 (updated February 12, 2025).",
+    url: "https://woodandshop.com/how-to-restore-antique-beading-planes/",
+    usedFor:
+      "beading-plane stamps usually give the bead plus its quirk; measured beads cover about 160° of arc.",
+  },
+  {
+    citation:
+      "Bickford, Matt. “Half Set of Hollows and Rounds versus a Full Set.” <em>Musings from Big Pink</em> (blog), October 10, 2017.",
+    url: "https://musingsfrombigpink.blogspot.com/2017/10/half-set-of-hollows-and-rounds-versus.html",
+    usedFor:
+      "hollow and round numbering (radius in sixteenths to No. 12, then eighths); the even-numbered half set.",
+  },
+  {
+    citation:
+      "Bickford, Matt. “Snipes Bill Planes: An Introduction.” <em>Musings from Big Pink</em> (blog), December 22, 2010.",
+    url: "https://musingsfrombigpink.blogspot.com/2010/12/snipes-bill-planes-introduction.html",
+    usedFor:
+      "snipes bills set in quirks and walls and cut nearly 90° of arc; with hollows they reach about 150° of a bead.",
+  },
+  {
+    citation:
+      "Bickford, Matt. “Snipes Bills and Beads.” <em>Musings from Big Pink</em> (blog), January 11, 2011.",
+    url: "https://musingsfrombigpink.blogspot.com/2011/01/snipes-bills-and-beads.html",
+    usedFor:
+      "a hollow cuts only the circumference of a circle and can’t set into a cut; snipes bills come in pairs for work facing both ways.",
+  },
+  {
+    citation:
+      "Bickford, Matt. “Spring Angles.” <em>Musings from Big Pink</em> (blog), March 21, 2015.",
+    url: "http://musingsfrombigpink.blogspot.com/2015/03/",
+    usedFor:
+      "a plane cutting a full bead can’t be sprung.",
+  },
+  {
+    citation:
+      "Bickford, Matt. “Spring Angles: An Addendum.” <em>Musings from Big Pink</em> (blog), March 22, 2015.",
+    url: "http://musingsfrombigpink.blogspot.com/2015/03/",
+    usedFor:
+      "why a sprung bead plane loses its cut at the steep side of the bead (discussing Whelan’s 1993 illustration).",
+  },
+  {
+    citation:
+      "Bickford, Matthew. “How to Create Custom Moldings with Handplanes.” <em>Fine Woodworking</em>, no. 272 (Tools & Shops 2019). Posted October 29, 2018.",
+    url: "https://www.finewoodworking.com/2018/10/29/create-custom-moldings-handplanes",
+    usedFor:
+      "rabbets guide rounds and chamfers guide hollows, with contact points about two-thirds of the sole apart.",
+  },
+  {
+    citation:
+      "Bickford, Matthew Sheldon. “The Case for Hollows and Rounds.” Excerpt from <em>Mouldings in Practice</em>. <em>Lost Art Press</em> (blog), August 15, 2025.",
+    url: "https://blog.lostartpress.com/2025/08/15/the-case-for-hollows-and-rounds/",
+    usedFor:
+      "the hollows-and-rounds method, combining radii for elliptical shapes, and how few pairs it needs.",
+  },
+  {
+    citation:
+      "Bickford, Matthew Sheldon. <em>Mouldings in Practice</em>. Edited by Christopher Schwarz. Fort Mitchell, KY: Lost Art Press, 2012.",
+    url: "https://search.worldcat.org/title/808487145",
+  },
+  {
+    citation:
+      "Cherubini, Adam. “Re: Moulding Plane Sizes.” WoodCentral forums, n.d.",
+    url: "https://www.woodcentral.com/forums/topic/3035003/Moulding%20Plane%20Sizes",
+    usedFor:
+      "a hollow or round is sized by the straight line across its one-sixth-circle arc; other molding planes usually by the width of cut from the fence.",
+  },
+  {
+    citation:
+      "Hack, Garrett. “Soften Hard Edges with a Side Bead.” <em>Fine Woodworking</em>, no. 134 (January/February 1999).",
+    url: "https://finewoodworking.com/1999/02/01/soften-hard-edges-with-a-side-bead",
+    usedFor:
+      "a side bead is a bead at the board edge set off by a quirk, a flat-bottomed groove on its inner side; beading planes cut it quickly on straight runs.",
+  },
+  {
+    citation:
+      "Heathcott. <em>Plane</em> (centre bead). Sheffield, England, circa 1829–1849. Artifact no. 2004.1639. Ingenium, Canada’s Museums of Science and Innovation, Ottawa.",
+    url: "https://collection.ingenium.ca/item/2004.1639.001",
+    usedFor:
+      "a center-bead plane cuts a bead with a quirk on each side and has no fence of its own; this one had a fence added so it could cut a side bead.",
+  },
+  {
+    citation:
+      "Houghton, Bill, et al. “Some Wood Plane Questions.” WoodCentral forums, September 24, 2007.",
+    url: "https://www.woodcentral.com/forums/topic/3114727/some-wood-plane-questions",
+    usedFor:
+      "bead-and-quirk planes with a central fence and a bead on each side, so a bead can be cut with the grain whichever way it runs.",
+  },
+  {
+    citation:
+      "Pavlak, Bill. “Four Hand-Tool Approaches to Side Beads.” <em>Fine Woodworking</em>, no. 316 (March/April 2025). Posted November 15, 2023; updated February 20, 2025.",
+    url: "https://www.finewoodworking.com/2025/02/20/cutting-side-beads",
+    usedFor:
+      "a side-bead plane has an integral fence and depth stop and cuts one size of bead at the board edge; a combination plane’s adjustable fence can place a bead elsewhere.",
+  },
+  {
+    citation:
+      "Underhill, Roy, host. “Hollows & Rounds.” <em>The Woodwright’s Shop</em>, season 35, episode 9. Aired November 14, 2015, on PBS.",
+    url: "https://www.pbs.org/video/woodwrights-shop-hollows-rounds",
+    usedFor:
+      "the number on a hollow or round is the width across its arc in sixteenths, which equals its radius.",
+  },
+  {
+    citation:
+      "Whelan, John M. <em>The Wooden Plane: Its History, Form, and Function</em>. Mendham, NJ: Astragal Press, 1993.",
+    url: "https://search.worldcat.org/title/29742201",
+    usedFor:
+      "the thirteen elements, their letters, the modifiers and the naming principles (appendix 2, 393–405); example profiles (chapter 11, including 219–22, 236, 239, 252); plane class codes (appendix 3, 406–12; not used by the tool).",
+  },
+];
+---
+
+<Bibliography
+  title="Molding Profile Designer Bibliography"
+  tool={{ name: "Molding Profile Designer", href: "/dtaw/molding-designer/" }}
+  sources={sources}
+/>

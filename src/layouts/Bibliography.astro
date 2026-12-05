@@ -1,0 +1,62 @@
+---
+import Site from "./Site.astro";
+
+export interface Source {
+  citation: string;
+  url: string;
+  usedFor?: string;
+}
+
+interface Props {
+  title: string;
+  tool: { name: string; href: string };
+  sources: ReadonlyArray<Source>;
+}
+
+const { title, tool, sources } = Astro.props;
+---
+
+<Site title={title}>
+  <p class="crumbs"><a href="/dtaw/">Digital Tools for Analog Woodworkers</a> / <a href={tool.href}>{tool.name}</a></p>
+  <h1>{title}</h1>
+  <p>Sources consulted while designing the {tool.name}, in Chicago style (bibliography form). Each note says what the tool takes from the source.</p>
+  <slot />
+  <ul class="sources">
+    {
+      sources.map((source) => (
+        <li>
+          <p>
+            <Fragment set:html={source.citation} /> <a href={source.url}>{source.url}</a>.
+          </p>
+          {source.usedFor !== undefined && <p class="used">Used for: {source.usedFor}</p>}
+        </li>
+      ))
+    }
+  </ul>
+</Site>
+
+<style>
+.crumbs {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.sources {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sources p {
+  margin: 0;
+  padding-left: 2rem;
+  text-indent: -2rem;
+  overflow-wrap: anywhere;
+}
+
+.sources .used {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+</style>
