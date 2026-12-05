@@ -1,0 +1,9 @@
+---
+import "dovetail-designer/style.css";
+import { DovetailDesigner } from "dovetail-designer";
+import Site from "../../layouts/Site.astro";
+---
+
+<Site title="Dovetail Designer" wide>
+  <DovetailDesigner client:only="react" />
+</Site>
