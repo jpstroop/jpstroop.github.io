@@ -6,13 +6,11 @@ const tools = [
     name: "Molding Profile Designer",
     description: "Design wooden molding profiles and print full-size templates.",
     href: "/dtaw/molding-designer/",
-    sources: "/dtaw/molding-designer/bibliography/",
   },
   {
     name: "Dovetail Designer",
     description: "Design dovetail joints and print a full-size layout for marking out.",
     href: "/dtaw/dovetail-designer/",
-    sources: "/dtaw/dovetail-designer/bibliography/",
   },
 ];
 ---
@@ -27,15 +25,11 @@ const tools = [
             <a href={tool.href}>{tool.name}</a>
           </h3>
           <p>{tool.description}</p>
-          <p class="more">
-            <a href={tool.sources}>Bibliography</a>
-          </p>
         </li>
       ))
     }
   </ul>
 
-  <h2>Contact</h2>
   <p>Questions, bugs or ideas: <a href="mailto:dtaw@jopast.io">dtaw@jopast.io</a></p>
 </Site>
 
@@ -61,10 +55,5 @@ const tools = [
 .card p {
   margin: 0;
   color: var(--muted);
-}
-
-.card .more {
-  margin-top: 0.5rem;
-  font-size: 0.9em;
 }
 </style>

@@ -1,0 +1,41 @@
+---
+import Site from "./Site.astro";
+
+interface Props {
+  title: string;
+  bibliography: string;
+}
+
+const { title, bibliography } = Astro.props;
+---
+
+<Site title={title} wide>
+  <nav class="tool-nav">
+    <a href="/dtaw/">Digital Tools for Analog Woodworkers</a>
+    <a href={bibliography}>Bibliography</a>
+  </nav>
+  <slot />
+</Site>
+
+<style>
+.tool-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 12px 20px 0;
+  font-size: 0.9em;
+}
+
+:global(body:has([data-theme="light"])) {
+  --page: #f4f4f1;
+  --blue: #1d5fc2;
+  --blue-dark: #123f85;
+  color-scheme: light;
+}
+
+@media (max-width: 600px) {
+  .tool-nav {
+    padding: 12px 12px 0;
+  }
+}
+</style>
