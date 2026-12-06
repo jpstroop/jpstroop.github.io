@@ -6,6 +6,6 @@ export default defineConfig({
   integrations: [react()],
   redirects: {
     "/": "/dtaw/",
-    "/molding-designer": "/dtaw/molding-designer/",
+    "/molding-designer": "/dtaw/moldings/",
   },
 });
