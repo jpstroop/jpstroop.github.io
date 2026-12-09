@@ -1,0 +1,54 @@
+name: Update a tool
+
+on:
+  repository_dispatch:
+    types: [tool-released]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-tool
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      PACKAGE: ${{ github.event.client_payload.package }}
+      REPOSITORY: ${{ github.event.client_payload.repository }}
+      TAG: ${{ github.event.client_payload.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check the release
+        run: |
+          case "$PACKAGE:$REPOSITORY" in
+            dovetail-designer:jpstroop/dovetail_designer | molding-designer:jpstroop/molding_designer) ;;
+            *) echo "Unknown tool: $PACKAGE from $REPOSITORY" >&2; exit 1 ;;
+          esac
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not a version tag: $TAG" >&2; exit 1; }
+      - run: npm ci
+      - run: npm install "$PACKAGE@github:$REPOSITORY#$TAG"
+      - run: npm run build
+      - name: Commit and push
+        run: |
+          git add package.json package-lock.json
+          if git diff --cached --quiet; then
+            echo "Already at $TAG"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the ${PACKAGE/-/ } to $TAG"
+          git push
+      - name: Deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
