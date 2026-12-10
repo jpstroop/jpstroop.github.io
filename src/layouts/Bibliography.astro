@@ -4,7 +4,6 @@ import Site from "./Site.astro";
 export interface Source {
   citation: string;
   url: string;
-  usedFor?: string;
 }
 
 interface Props {
@@ -19,7 +18,6 @@ const { title, tool, sources } = Astro.props;
 <Site title={title}>
   <p class="crumbs"><a href="/dtaw/">Digital Tools for Analog Woodworkers</a> / <a href={tool.href}>{tool.name}</a></p>
   <h1>{title}</h1>
-  <p>Sources consulted while designing the {tool.name}, in Chicago style (bibliography form). Each note says what the tool takes from the source.</p>
   <slot />
   <ul class="sources">
     {
@@ -28,7 +26,6 @@ const { title, tool, sources } = Astro.props;
           <p>
             <Fragment set:html={source.citation} /> <a href={source.url}>{source.url}</a>.
           </p>
-          {source.usedFor !== undefined && <p class="used">Used for: {source.usedFor}</p>}
         </li>
       ))
     }
@@ -53,10 +50,5 @@ const { title, tool, sources } = Astro.props;
   padding-left: 2rem;
   text-indent: -2rem;
   overflow-wrap: anywhere;
-}
-
-.sources .used {
-  margin-top: 0.25rem;
-  color: var(--muted);
 }
 </style>
