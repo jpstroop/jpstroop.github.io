@@ -16,6 +16,7 @@
   "dependencies": {
     "@astrojs/react": "^7.1.9",
     "dovetail-designer": "github:jpstroop/dovetail_designer#v0.10.0",
+    "dtaw-common": "github:jpstroop/dtaw-common#v0.5.0",
     "dtaw-storage": "github:jpstroop/dtaw-storage#v0.4.0",
     "molding-designer": "github:jpstroop/molding_designer#v0.7.0",
     "react": "^19.3.1",
