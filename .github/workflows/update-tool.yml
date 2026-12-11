@@ -36,6 +36,25 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not a version tag: $TAG" >&2; exit 1; }
       - run: npm ci
       - run: npm install "$PACKAGE@github:$REPOSITORY#$TAG"
+      - name: Install the storage library the tools ask for
+        run: |
+          storage=$(node -e '
+            const specs = ["dovetail-designer", "molding-designer"].map((tool) => {
+              const spec = require(`./node_modules/${tool}/package.json`).dependencies?.["dtaw-storage"];
+              if (spec === undefined) {
+                console.error(`${tool} does not depend on dtaw-storage`);
+                process.exit(1);
+              }
+              return [tool, spec];
+            });
+            if (new Set(specs.map(([, spec]) => spec)).size !== 1) {
+              console.error(`The tools ask for different dtaw-storage versions: ${specs.map(([tool, spec]) => `${tool} wants ${spec}`).join(", ")}. The other tool on the site is probably still at a release that uses an older dtaw-storage. Update both tools and dtaw-storage together by hand: npm install dovetail-designer@github:jpstroop/dovetail_designer#<tag> molding-designer@github:jpstroop/molding_designer#<tag> dtaw-storage@<version both tools want>, then npm run build and commit package.json and package-lock.json. Otherwise, release both tools against the same dtaw-storage version.`);
+              process.exit(1);
+            }
+            console.log(specs[0][1]);
+          ')
+          [[ "$storage" =~ ^github:jpstroop/dtaw-storage#v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not a dtaw-storage release: $storage" >&2; exit 1; }
+          npm install "dtaw-storage@$storage"
       - run: npm run build
       - name: Commit and push
         run: |
