@@ -15,12 +15,12 @@ const { title, wide = false, themeSwitch = true } = Astro.props;
 const name = "jopast.io";
 ---
 
-<html lang="en">
+<html lang="en" data-theme={themeSwitch ? undefined : "dark"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <script is:inline set:html={THEME_SCRIPT} />
+    {themeSwitch && <script is:inline set:html={THEME_SCRIPT} />}
     <title>{title === undefined ? name : `${title} · ${name}`}</title>
   </head>
   <body>
