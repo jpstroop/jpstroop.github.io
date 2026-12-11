@@ -36,6 +36,25 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not a version tag: $TAG" >&2; exit 1; }
       - run: npm ci
       - run: npm install "$PACKAGE@github:$REPOSITORY#$TAG"
+      - name: Install the storage library the tools ask for
+        run: |
+          storage=$(node -e '
+            const specs = ["dovetail-designer", "molding-designer"].map((tool) => {
+              const spec = require(`./node_modules/${tool}/package.json`).dependencies?.["dtaw-storage"];
+              if (spec === undefined) {
+                console.error(`${tool} does not depend on dtaw-storage`);
+                process.exit(1);
+              }
+              return [tool, spec];
+            });
+            if (new Set(specs.map(([, spec]) => spec)).size !== 1) {
+              console.error(`The tools ask for different dtaw-storage versions: ${specs.map(([tool, spec]) => `${tool} wants ${spec}`).join(", ")}. Release both tools against the same version.`);
+              process.exit(1);
+            }
+            console.log(specs[0][1]);
+          ')
+          [[ "$storage" =~ ^github:jpstroop/dtaw-storage#v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not a dtaw-storage release: $storage" >&2; exit 1; }
+          npm install "dtaw-storage@$storage"
       - run: npm run build
       - name: Commit and push
         run: |
