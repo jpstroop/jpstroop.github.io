@@ -1,24 +1,4 @@
 :root {
-  color-scheme: dark;
-  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --ink: #e4e8ee;
-  --muted: #a3adbb;
-  --faint: #7d8898;
-  --line: #2f353e;
-  --line-soft: #272c34;
-  --line-strong: #47515e;
-  --page: #121417;
-  --panel: #1b1f24;
-  --panel-soft: #22272e;
-  --blue: #6aa6ff;
-  --blue-dark: #9cc4ff;
-  --blue-tint: #1c2940;
-  --ok: #6dcc8d;
-  --warn: #e3a64e;
-  --err: #ff7b6e;
-  --wood: #4a3e2e;
-  --shadow: rgb(0 0 0 / 45%);
   --measure: 40rem;
 }
 

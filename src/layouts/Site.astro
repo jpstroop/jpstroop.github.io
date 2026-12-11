@@ -1,12 +1,17 @@
 ---
+import "dtaw-common/tokens.css";
+import "dtaw-common/components.css";
 import "../styles/site.css";
+import { THEME_SCRIPT } from "dtaw-common";
+import { ThemeSwitch } from "dtaw-common";
 
 interface Props {
   title?: string;
   wide?: boolean;
+  themeSwitch?: boolean;
 }
 
-const { title, wide = false } = Astro.props;
+const { title, wide = false, themeSwitch = true } = Astro.props;
 const name = "jopast.io";
 ---
 
@@ -14,12 +19,29 @@ const name = "jopast.io";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline set:html={THEME_SCRIPT} />
     <title>{title === undefined ? name : `${title} · ${name}`}</title>
   </head>
   <body>
     <main class:list={[{ wide }]}>
+      {
+        themeSwitch && (
+          <header class="site-header">
+            <ThemeSwitch client:only="react" />
+          </header>
+        )
+      }
       <slot />
     </main>
   </body>
 </html>
+
+<style>
+.site-header {
+  float: right;
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0 0 0.5rem 1rem;
+}
+</style>
