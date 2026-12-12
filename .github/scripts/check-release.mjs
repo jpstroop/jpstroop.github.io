@@ -7,8 +7,9 @@
  * of releases. The site keeps its dtaw-common when the release and the other tool on the site both
  * take it, and otherwise moves to the newest dtaw-common release, no older than the site's, that
  * both take. When there is none, it fails and says why: no release matches, the release takes an
- * older dtaw-common than the site's, or the other tool does not take the newest one the release
- * takes.
+ * older dtaw-common than the site's, or the other tool on the site takes none of the newer ones the
+ * release takes. In the last case it names the other tool's latest release and the dtaw-common to
+ * bring in with both, when that release takes one the new release takes too.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -74,12 +75,15 @@ function releases(repository) {
     .sort(compare);
 }
 
-function otherToolAdvice(other, common) {
+function otherToolAdvice(other, commons, oldest) {
   const latest = releases(tools[other]).at(-1);
   const range = latest && commonRange(peerCommon(tools[other], `v${latest}`));
-  return range !== undefined && satisfies(common, range)
-    ? `Bring in ${other} v${latest}, which takes it, together with this release as the README describes.`
-    : `No ${other} release takes it yet: release one, then bring both in together as the README describes.`;
+  const common =
+    range &&
+    commons.findLast((version) => compare(version, oldest) >= 0 && satisfies(version, range));
+  return common === undefined
+    ? `No ${other} release yet takes a dtaw-common from v${oldest} on that this release takes: release one, then bring both in together as the README describes.`
+    : `Bring in ${other} v${latest} and dtaw-common v${common} with this release as the README describes.`;
 }
 
 const { PACKAGE: tool, REPOSITORY: repository, TAG: tag } = process.env;
@@ -115,7 +119,8 @@ const common = candidates.findLast(
   (version) => compare(version, siteCommon) >= 0 && fitsBoth(version),
 );
 if (common === undefined) {
-  const newest = candidates.findLast((version) => satisfies(version, wanted));
+  const commons = candidates.filter((version) => satisfies(version, wanted));
+  const newest = commons.at(-1);
   if (newest === undefined) {
     fail(`${tool} ${tag} takes ${describeCommon(peer)}, and no dtaw-common release matches it.`);
   }
@@ -125,9 +130,9 @@ if (common === undefined) {
     );
   }
   console.error(
-    `${tool} ${tag} needs dtaw-common v${newest}, but ${other} v${otherPackage.version} on the site takes ${describeCommon(otherPeer)}.`,
+    `${tool} ${tag} takes ${describeCommon(peer)}, but ${other} v${otherPackage.version} on the site takes ${describeCommon(otherPeer)}.`,
   );
-  fail(otherToolAdvice(other, newest));
+  fail(otherToolAdvice(other, commons, siteCommon));
 }
 
 console.log(`github:${commonRepository}#v${common}`);
