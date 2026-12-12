@@ -30,8 +30,12 @@ jobs:
       - run: npm ci
       - name: Install the release and the dtaw-common it takes
         run: |
+          before=$(node -p 'require("./package.json").dependencies["dtaw-common"]')
           common=$(node .github/scripts/check-release.mjs)
           npm install "$PACKAGE@github:$REPOSITORY#$TAG" "dtaw-common@$common"
+          if [ "$common" != "$before" ]; then
+            echo "COMMON_TAG=${common##*#}" >> "$GITHUB_ENV"
+          fi
       - run: npm run build
       - name: Commit and push
         run: |
@@ -42,7 +46,11 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update the ${PACKAGE/-/ } to $TAG"
+          message="Update the ${PACKAGE/-/ } to $TAG"
+          if [ -n "${COMMON_TAG:-}" ]; then
+            message="$message and dtaw-common to $COMMON_TAG"
+          fi
+          git commit -m "$message"
           git push
       - name: Deploy
         env:
