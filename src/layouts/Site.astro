@@ -82,12 +82,29 @@ const THEME_COLOR_SCRIPT = `{
 
 <style>
 .site-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
   min-height: 36px;
   margin: 0 0 1rem;
+  padding-bottom: var(--space-4);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(2 * var(--space-9) + var(--space-1));
+  height: var(--space-1);
+  background: linear-gradient(
+    to right,
+    var(--brand-wood) var(--space-9),
+    transparent var(--space-9) calc(var(--space-9) + var(--space-1)),
+    var(--brand-blue) calc(var(--space-9) + var(--space-1))
+  );
 }
 
 .brand {
