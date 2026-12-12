@@ -1,9 +1,17 @@
 ---
 import "dovetail-designer/style.css";
 import { DovetailDesigner } from "dovetail-designer";
+import ico from "dovetail-designer/favicon.ico?url&no-inline";
+import svg from "dovetail-designer/mark-small.svg?url&no-inline";
+import appleTouch from "dovetail-designer/apple-touch-icon.png?url&no-inline";
 import Tool from "../../../layouts/Tool.astro";
 ---
 
-<Tool title="Dovetail Designer" bibliography="/dtaw/dovetails/bibliography/">
+<Tool
+  title="Dovetail Designer"
+  bibliography="/dtaw/dovetails/bibliography/"
+  icons={{ ico, svg, appleTouch }}
+  mark={svg}
+>
   <DovetailDesigner client:only="react" />
 </Tool>

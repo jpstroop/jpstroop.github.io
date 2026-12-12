@@ -1,20 +1,25 @@
 ---
 import Site from "./Site.astro";
+import type { Icons } from "./Site.astro";
 
 interface Props {
   title: string;
   bibliography: string;
+  icons: Icons;
+  mark: string;
 }
 
-const { title, bibliography } = Astro.props;
+const { title, bibliography, icons, mark } = Astro.props;
 ---
 
-<Site title={title} wide themeSwitch={false}>
+<Site title={title} wide themeSwitch={false} icons={icons}>
   <nav class="tool-nav">
     <a href="/dtaw/">Digital Tools for Analog Woodworkers</a>
     <a href={bibliography}>Bibliography</a>
   </nav>
-  <slot />
+  <div class="tool" style={`--tool-mark: url("${mark}")`}>
+    <slot />
+  </div>
 </Site>
 
 <style>
@@ -24,6 +29,24 @@ const { title, bibliography } = Astro.props;
   gap: 0.25rem 1.5rem;
   padding: 12px 20px 0;
   font-size: 0.9em;
+}
+
+.tool {
+  display: contents;
+}
+
+.tool :global(.dtaw-header h1) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.tool :global(.dtaw-header h1::before) {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: var(--tool-mark) center / contain no-repeat;
+  content: "";
 }
 
 :global(:root:has([data-theme="dark"])) {

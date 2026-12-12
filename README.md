@@ -13,6 +13,10 @@ npm run dev
 
 `npm run build` writes the static site to `dist/`. Pushing to `main` publishes it to GitHub Pages. Tagging a release of the dovetail or molding designer updates the site to that release and publishes it.
 
+## Marks and icons
+
+The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, with sign-in images for later use. `brand/site-s2/` holds an alternative mark with the same set of files, not used on the site. Each tool page takes its icons and mark from the tool's package.
+
 ## Updating the tools
 
 The tools share [dtaw-common](https://github.com/jpstroop/dtaw-common) as a peer dependency, at a release tag (`github:jpstroop/dtaw-common#v0.5.0`) or a range of releases (`github:jpstroop/dtaw-common#semver:^0.5.0`), and the site installs the one release both of them use. When a tool release and the other tool on the site don't both take the site's dtaw-common, the update moves the site to the newest dtaw-common release both of them take. If there is none, the update stops and names the other tool's release and the dtaw-common to bring in, or says to release one first. Bring both in together by hand:
