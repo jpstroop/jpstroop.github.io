@@ -5,14 +5,40 @@ import "../styles/site.css";
 import { THEME_SCRIPT } from "dtaw-common";
 import { ThemeSwitch } from "dtaw-common";
 
+/** The icons a page links in its head: the ICO, the SVG favicon and the touch icon. */
+export interface Icons {
+  ico: string;
+  svg: string;
+  appleTouch: string;
+}
+
 interface Props {
   title?: string;
   wide?: boolean;
   themeSwitch?: boolean;
+  icons?: Icons;
 }
 
-const { title, wide = false, themeSwitch = true } = Astro.props;
+const { title, wide = false, themeSwitch = true, icons } = Astro.props;
 const name = "jopast.io";
+const siteMark = "/dtaw/mark.svg";
+const pageIcons = icons ?? {
+  ico: "/dtaw/favicon.ico",
+  svg: siteMark,
+  appleTouch: "/dtaw/apple-touch-icon.png",
+};
+const THEME_COLOR_SCRIPT = `{
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  const sync = () => {
+    for (const meta of metas) meta.content = getComputedStyle(meta).color;
+  };
+  for (const meta of metas) meta.style.color = "var(--page)";
+  sync();
+  new MutationObserver(sync).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+}`;
 ---
 
 <html lang="en" data-theme={themeSwitch ? undefined : "dark"}>
@@ -22,26 +48,66 @@ const name = "jopast.io";
     <meta name="color-scheme" content="dark light" />
     {themeSwitch && <script is:inline set:html={THEME_SCRIPT} />}
     <title>{title === undefined ? name : `${title} · ${name}`}</title>
+    <link rel="icon" href={pageIcons.ico} sizes="48x48" />
+    <link rel="icon" href={pageIcons.svg} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={pageIcons.appleTouch} />
+    {
+      icons === undefined && (
+        <>
+          <link rel="manifest" href="/dtaw/site.webmanifest" />
+          <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f1" />
+          <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121417" />
+        </>
+      )
+    }
   </head>
   <body>
     <main class:list={[{ wide }]}>
       {
         themeSwitch && (
           <header class="site-header">
+            <a class="brand" href="/dtaw/">
+              <img src={siteMark} width="28" height="28" alt="" />
+              <span>Digital Tools for Analog Woodworkers</span>
+            </a>
             <ThemeSwitch client:only="react" />
           </header>
         )
       }
       <slot />
     </main>
+    {icons === undefined && <script is:inline set:html={THEME_COLOR_SCRIPT} />}
   </body>
 </html>
 
 <style>
 .site-header {
-  float: right;
-  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
   min-height: 36px;
-  margin: 0 0 0.5rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+
+.brand:hover span {
+  text-decoration: underline;
+}
+
+.brand img {
+  flex: none;
 }
 </style>

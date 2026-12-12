@@ -1,4 +1,6 @@
 ---
+import dovetailMark from "dovetail-designer/mark.svg?url&no-inline";
+import moldingMark from "molding-designer/mark.svg?url&no-inline";
 import Site from "../../layouts/Site.astro";
 
 const tools = [
@@ -6,11 +8,13 @@ const tools = [
     name: "Molding Profile Designer",
     description: "Design wooden molding profiles and print full-size templates.",
     href: "/dtaw/moldings/",
+    mark: moldingMark,
   },
   {
     name: "Dovetail Designer",
     description: "Design dovetail joints and print a full-size layout for marking out.",
     href: "/dtaw/dovetails/",
+    mark: dovetailMark,
   },
 ];
 ---
@@ -21,10 +25,13 @@ const tools = [
     {
       tools.map((tool) => (
         <li class="card">
-          <h3>
-            <a href={tool.href}>{tool.name}</a>
-          </h3>
-          <p>{tool.description}</p>
+          <img src={tool.mark} width="40" height="40" alt="" />
+          <div>
+            <h3>
+              <a href={tool.href}>{tool.name}</a>
+            </h3>
+            <p>{tool.description}</p>
+          </div>
         </li>
       ))
     }
@@ -42,10 +49,17 @@ const tools = [
 }
 
 .card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
   padding: 1rem 1.25rem;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
+}
+
+.card img {
+  flex: none;
 }
 
 .card h3 {
