@@ -27,34 +27,15 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Check the release
-        run: |
-          case "$PACKAGE:$REPOSITORY" in
-            dovetail-designer:jpstroop/dovetail_designer | molding-designer:jpstroop/molding_designer) ;;
-            *) echo "Unknown tool: $PACKAGE from $REPOSITORY" >&2; exit 1 ;;
-          esac
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not a version tag: $TAG" >&2; exit 1; }
       - run: npm ci
-      - run: npm install "$PACKAGE@github:$REPOSITORY#$TAG"
-      - name: Install the storage library the tools ask for
+      - name: Install the release and the dtaw-common it takes
         run: |
-          storage=$(node -e '
-            const specs = ["dovetail-designer", "molding-designer"].map((tool) => {
-              const spec = require(`./node_modules/${tool}/package.json`).dependencies?.["dtaw-storage"];
-              if (spec === undefined) {
-                console.error(`${tool} does not depend on dtaw-storage`);
-                process.exit(1);
-              }
-              return [tool, spec];
-            });
-            if (new Set(specs.map(([, spec]) => spec)).size !== 1) {
-              console.error(`The tools ask for different dtaw-storage versions: ${specs.map(([tool, spec]) => `${tool} wants ${spec}`).join(", ")}. The other tool on the site is probably still at a release that uses an older dtaw-storage. Update both tools and dtaw-storage together by hand: npm install dovetail-designer@github:jpstroop/dovetail_designer#<tag> molding-designer@github:jpstroop/molding_designer#<tag> dtaw-storage@<version both tools want>, then npm run build and commit package.json and package-lock.json. Otherwise, release both tools against the same dtaw-storage version.`);
-              process.exit(1);
-            }
-            console.log(specs[0][1]);
-          ')
-          [[ "$storage" =~ ^github:jpstroop/dtaw-storage#v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not a dtaw-storage release: $storage" >&2; exit 1; }
-          npm install "dtaw-storage@$storage"
+          before=$(node -p 'require("./package.json").dependencies["dtaw-common"]')
+          common=$(node .github/scripts/check-release.mjs)
+          npm install "$PACKAGE@github:$REPOSITORY#$TAG" "dtaw-common@$common"
+          if [ "$common" != "$before" ]; then
+            echo "COMMON_TAG=${common##*#}" >> "$GITHUB_ENV"
+          fi
       - run: npm run build
       - name: Commit and push
         run: |
@@ -65,7 +46,11 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update the ${PACKAGE/-/ } to $TAG"
+          message="Update the ${PACKAGE/-/ } to $TAG"
+          if [ -n "${COMMON_TAG:-}" ]; then
+            message="$message and dtaw-common to $COMMON_TAG"
+          fi
+          git commit -m "$message"
           git push
       - name: Deploy
         env:

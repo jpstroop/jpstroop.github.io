@@ -9,7 +9,7 @@ interface Props {
 const { title, bibliography } = Astro.props;
 ---
 
-<Site title={title} wide>
+<Site title={title} wide themeSwitch={false}>
   <nav class="tool-nav">
     <a href="/dtaw/">Digital Tools for Analog Woodworkers</a>
     <a href={bibliography}>Bibliography</a>
@@ -26,10 +26,11 @@ const { title, bibliography } = Astro.props;
   font-size: 0.9em;
 }
 
-:global(body:has([data-theme="light"])) {
-  --page: #f4f4f1;
-  --blue: #1d5fc2;
-  --blue-dark: #123f85;
+:global(:root:has([data-theme="dark"])) {
+  color-scheme: dark;
+}
+
+:global(:root:has([data-theme="light"])) {
   color-scheme: light;
 }
 

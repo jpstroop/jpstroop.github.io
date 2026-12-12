@@ -11,13 +11,14 @@
   "devDependencies": {
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "semver": "^7.8.6"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "dovetail-designer": "github:jpstroop/dovetail_designer#v0.10.0",
-    "dtaw-storage": "github:jpstroop/dtaw-storage#v0.4.0",
-    "molding-designer": "github:jpstroop/molding_designer#v0.7.0",
+    "dovetail-designer": "github:jpstroop/dovetail_designer#v0.11.0",
+    "dtaw-common": "github:jpstroop/dtaw-common#v0.5.0",
+    "molding-designer": "github:jpstroop/molding_designer#v0.8.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
