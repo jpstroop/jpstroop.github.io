@@ -4,9 +4,11 @@
  *
  * Reads PACKAGE, REPOSITORY and TAG from the environment, the site's package.json and the other
  * tool from node_modules. Each tool takes dtaw-common as a peer, at a release tag or a semver range
- * of releases. The site keeps its dtaw-common when the release takes it, and otherwise moves to the
- * newest dtaw-common release the release takes. It fails when that is older than the site's, or
- * when the other tool on the site does not take it.
+ * of releases. The site keeps its dtaw-common when the release and the other tool on the site both
+ * take it, and otherwise moves to the newest dtaw-common release, no older than the site's, that
+ * both take. When there is none, it fails and says why: no release matches, the release takes an
+ * older dtaw-common than the site's, or the other tool does not take the newest one the release
+ * takes.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -101,27 +103,31 @@ if (wanted === undefined) {
   fail(`${tool} ${tag} does not take dtaw-common releases as a peer: ${peer || "none"}`);
 }
 
-const common = satisfies(siteCommon, wanted)
-  ? siteCommon
-  : releases(commonRepository).findLast((version) => satisfies(version, wanted));
-if (common === undefined) {
-  fail(`${tool} ${tag} takes ${describeCommon(peer)}, and no dtaw-common release matches it.`);
-}
-if (compare(common, siteCommon) < 0) {
-  fail(
-    `${tool} ${tag} takes ${describeCommon(peer)}, older than the site's v${siteCommon}. Release ${tool} against dtaw-common v${siteCommon}.`,
-  );
-}
-
 const other = Object.keys(tools).find((name) => name !== tool);
 const otherPackage = readJson(`node_modules/${other}/package.json`);
 const otherPeer = otherPackage.peerDependencies?.["dtaw-common"];
 const otherRange = commonRange(otherPeer);
-if (otherRange === undefined || !satisfies(common, otherRange)) {
+const fitsBoth = (version) =>
+  satisfies(version, wanted) && otherRange !== undefined && satisfies(version, otherRange);
+
+const candidates = fitsBoth(siteCommon) ? [siteCommon] : releases(commonRepository);
+const common = candidates.findLast(
+  (version) => compare(version, siteCommon) >= 0 && fitsBoth(version),
+);
+if (common === undefined) {
+  const newest = candidates.findLast((version) => satisfies(version, wanted));
+  if (newest === undefined) {
+    fail(`${tool} ${tag} takes ${describeCommon(peer)}, and no dtaw-common release matches it.`);
+  }
+  if (compare(newest, siteCommon) < 0) {
+    fail(
+      `${tool} ${tag} takes ${describeCommon(peer)}, older than the site's v${siteCommon}. Release ${tool} against dtaw-common v${siteCommon}.`,
+    );
+  }
   console.error(
-    `${tool} ${tag} needs dtaw-common v${common}, but ${other} v${otherPackage.version} on the site takes ${describeCommon(otherPeer)}.`,
+    `${tool} ${tag} needs dtaw-common v${newest}, but ${other} v${otherPackage.version} on the site takes ${describeCommon(otherPeer)}.`,
   );
-  fail(otherToolAdvice(other, common));
+  fail(otherToolAdvice(other, newest));
 }
 
 console.log(`github:${commonRepository}#v${common}`);

@@ -15,7 +15,7 @@ npm run dev
 
 ## Updating the tools
 
-The tools share [dtaw-common](https://github.com/jpstroop/dtaw-common) as a peer dependency, at a release tag (`github:jpstroop/dtaw-common#v0.5.0`) or a range of releases (`github:jpstroop/dtaw-common#semver:^0.5.0`), and the site installs the one release both of them use. When a tool release doesn't take the site's dtaw-common, the update moves the site to the newest dtaw-common the release takes, as long as the other tool on the site takes it too. If it doesn't, the update stops and names the other tool's release to bring in, or says to release one first. Bring both in together by hand:
+The tools share [dtaw-common](https://github.com/jpstroop/dtaw-common) as a peer dependency, at a release tag (`github:jpstroop/dtaw-common#v0.5.0`) or a range of releases (`github:jpstroop/dtaw-common#semver:^0.5.0`), and the site installs the one release both of them use. When a tool release and the other tool on the site don't both take the site's dtaw-common, the update moves the site to the newest dtaw-common release both of them take. If there is none, the update stops and names the other tool's release to bring in, or says to release one first. Bring both in together by hand:
 
 ```bash
 npm install dovetail-designer@github:jpstroop/dovetail_designer#<tag> molding-designer@github:jpstroop/molding_designer#<tag> dtaw-common@github:jpstroop/dtaw-common#<tag>
