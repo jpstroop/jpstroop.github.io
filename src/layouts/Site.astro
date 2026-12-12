@@ -27,6 +27,18 @@ const pageIcons = icons ?? {
   svg: siteMark,
   appleTouch: "/dtaw/apple-touch-icon.png",
 };
+const THEME_COLOR_SCRIPT = `{
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  const sync = () => {
+    for (const meta of metas) meta.content = getComputedStyle(meta).color;
+  };
+  for (const meta of metas) meta.style.color = "var(--page)";
+  sync();
+  new MutationObserver(sync).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+}`;
 ---
 
 <html lang="en" data-theme={themeSwitch ? undefined : "dark"}>
@@ -64,6 +76,7 @@ const pageIcons = icons ?? {
       }
       <slot />
     </main>
+    {icons === undefined && <script is:inline set:html={THEME_COLOR_SCRIPT} />}
   </body>
 </html>
 
