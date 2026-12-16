@@ -4,7 +4,7 @@ The source of [jopast.io](https://jopast.io), built with [Astro](https://astro.b
 
 ## Running it
 
-It needs Node.js.
+It needs Node.js 24 or later.
 
 ```bash
 npm install
@@ -15,11 +15,11 @@ npm run dev
 
 ## Marks and icons
 
-The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, with sign-in images for later use. `brand/site-s2/` holds an alternative mark with the same set of files, not used on the site. Each tool page takes its icons and mark from the tool's package.
+The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, with sign-in images for later use. `brand/site-s2/` holds an alternative mark with the same set of files, not used on the site. The molding designer's mark and icons are in `public/dtaw/moldings/`, and the dovetail designer's are in `public/dtaw/dovetails/`. Its `mark-small.svg` is drawn for small sizes, and the page uses it as the favicon and in the heading.
 
 ## Updating the tools
 
-The tools share [dtaw-common](https://github.com/jpstroop/dtaw-common) as a peer dependency, at a release tag (`github:jpstroop/dtaw-common#v0.5.0`) or a range of releases (`github:jpstroop/dtaw-common#semver:^0.5.0`), and the site installs the one release both of them use. When a tool release and the other tool on the site don't both take the site's dtaw-common, the update moves the site to the newest dtaw-common release both of them take. If there is none, the update stops and names the other tool's release and the dtaw-common to bring in, or says to release one first. Bring both in together by hand:
+The tools share [dtaw-common](https://github.com/jpstroop/dtaw-common) as a peer dependency, at a release tag (`github:jpstroop/dtaw-common#<tag>`) or a range of releases (`github:jpstroop/dtaw-common#semver:<range>`), and the site installs the one release both of them use. When a tool release and the other tool on the site don't both take the site's dtaw-common, the update moves the site to the newest dtaw-common release both of them take. If there is none, the update stops and names the other tool's release and the dtaw-common to bring in, or says to release one first. Bring both in together by hand:
 
 ```bash
 npm install dovetail-designer@github:jpstroop/dovetail_designer#<tag> molding-designer@github:jpstroop/molding_designer#<tag> dtaw-common@github:jpstroop/dtaw-common#<tag>
