@@ -1,17 +1,18 @@
 ---
 import "molding-designer/style.css";
 import { MoldingDesigner } from "molding-designer";
-import ico from "molding-designer/favicon.ico?url&no-inline";
-import svg from "molding-designer/mark.svg?url&no-inline";
-import appleTouch from "molding-designer/apple-touch-icon.png?url&no-inline";
 import Tool from "../../../layouts/Tool.astro";
 ---
 
 <Tool
   title="Molding Profile Designer"
   bibliography="/dtaw/moldings/bibliography/"
-  icons={{ ico, svg, appleTouch }}
-  mark={svg}
+  icons={{
+    ico: "/dtaw/moldings/favicon.ico",
+    svg: "/dtaw/moldings/mark.svg",
+    appleTouch: "/dtaw/moldings/apple-touch-icon.png",
+  }}
+  mark="/dtaw/moldings/mark.svg"
 >
   <MoldingDesigner client:only="react" />
 </Tool>
