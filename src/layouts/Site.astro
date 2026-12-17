@@ -15,13 +15,17 @@ export interface Icons {
 interface Props {
   title?: string;
   wide?: boolean;
+  /** Shows the site's name as the page's h1 instead of a link to the home page. */
+  home?: boolean;
   themeSwitch?: boolean;
   icons?: Icons;
 }
 
-const { title, wide = false, themeSwitch = true, icons } = Astro.props;
+const { title, wide = false, home = false, themeSwitch = true, icons } = Astro.props;
 const name = "jopast.io";
 const siteMark = "/dtaw/mark.svg";
+const Brand = home ? "h1" : "a";
+const markSize = home ? 36 : 28;
 const pageIcons = icons ?? {
   ico: "/dtaw/favicon.ico",
   svg: siteMark,
@@ -66,10 +70,10 @@ const THEME_COLOR_SCRIPT = `{
       {
         themeSwitch && (
           <header class="site-header">
-            <a class="brand" href="/dtaw/">
-              <img src={siteMark} width="28" height="28" alt="" />
+            <Brand class="brand" href={home ? undefined : "/dtaw/"}>
+              <img src={siteMark} width={markSize} height={markSize} alt="" />
               <span>Digital Tools for Analog Woodworkers</span>
-            </a>
+            </Brand>
             <ThemeSwitch client:only="react" />
           </header>
         )
@@ -120,11 +124,30 @@ const THEME_COLOR_SCRIPT = `{
   text-decoration: none;
 }
 
-.brand:hover span {
+a.brand:hover span {
   text-decoration: underline;
 }
 
 .brand img {
   flex: none;
+}
+
+.site-header:has(h1) {
+  margin-bottom: 1.5rem;
+}
+
+h1.brand {
+  gap: var(--space-7);
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 640px) {
+  h1.brand {
+    font-size: var(--text-2xl);
+  }
 }
 </style>
