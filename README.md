@@ -15,7 +15,7 @@ npm run dev
 
 ## Marks and icons
 
-The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, with sign-in images for later use. `brand/site-s2/` holds an alternative mark with the same set of files, not used on the site. The molding designer's mark and icons are in `public/dtaw/moldings/`, and the dovetail designer's are in `public/dtaw/dovetails/`. Its `mark-small.svg` is drawn for small sizes, and the page uses it as the favicon and in the heading.
+The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, with sign-in images for later use. `brand/site-s2/` holds an alternative mark with the same set of files, not used on the site. The molding designer's mark and icons are in `public/dtaw/moldings/`, and the dovetail designer's are in `public/dtaw/dovetails/`. Its `mark-small.svg` is drawn for small sizes, and the page uses it as the favicon and in the heading. The Dovetails-CLI mark is in `public/dtaw/dovetails-cli/`.
 
 ## Updating the tools
 
