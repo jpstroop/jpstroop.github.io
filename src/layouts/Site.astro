@@ -25,7 +25,7 @@ const { title, wide = false, home = false, themeSwitch = true, icons } = Astro.p
 const name = "jopast.io";
 const siteMark = "/dtaw/mark.svg";
 const Brand = home ? "h1" : "a";
-const markSize = home ? 36 : 28;
+const markSize = home ? 48 : 28;
 const pageIcons = icons ?? {
   ico: "/dtaw/favicon.ico",
   svg: siteMark,
@@ -86,29 +86,12 @@ const THEME_COLOR_SCRIPT = `{
 
 <style>
 .site-header {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
   min-height: 36px;
-  margin: 0 0 1rem;
-  padding-bottom: var(--space-4);
-}
-
-.site-header::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: calc(2 * var(--space-9) + var(--space-1));
-  height: var(--space-1);
-  background: linear-gradient(
-    to right,
-    var(--brand-wood) var(--space-9),
-    transparent var(--space-9) calc(var(--space-9) + var(--space-1)),
-    var(--brand-blue) calc(var(--space-9) + var(--space-1))
-  );
+  margin: 0 0 1.5rem;
 }
 
 .brand {
@@ -133,7 +116,7 @@ a.brand:hover span {
 }
 
 .site-header:has(h1) {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 h1.brand {
@@ -147,6 +130,7 @@ h1.brand {
 
 @media (max-width: 640px) {
   h1.brand {
+    gap: var(--space-4);
     font-size: var(--text-2xl);
   }
 }
