@@ -6,6 +6,8 @@ import type { Icons } from "./Site.astro";
 export interface ToolLink {
   label: string;
   href: string;
+  /** Opens the page in a new tab, so leaving the tool doesn't lose unsaved work. */
+  newTab?: boolean;
 }
 
 interface Props {
@@ -21,7 +23,7 @@ const { title, link, icons, mark } = Astro.props;
 <Site title={title} wide themeSwitch={false} icons={icons}>
   <nav class="tool-nav">
     <a href="/dtaw/">Digital Tools for Analog Woodworkers</a>
-    <a href={link.href}>{link.label}</a>
+    <a href={link.href} target={link.newTab ? "_blank" : undefined} rel={link.newTab ? "noopener" : undefined}>{link.label}</a>
   </nav>
   <div class="tool" style={`--tool-mark: url("${mark}")`}>
     <slot />
