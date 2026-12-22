@@ -36,15 +36,18 @@ const { title, bibliography, icons, mark } = Astro.props;
 }
 
 .tool :global(.dtaw-header h1) {
+  --mark-size: 28px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
+  line-height: var(--mark-size);
   gap: var(--space-5);
 }
 
 .tool :global(.dtaw-header h1::before) {
   flex: none;
-  width: 28px;
-  height: 28px;
+  align-self: center;
+  width: var(--mark-size);
+  height: var(--mark-size);
   background: var(--tool-mark) center / contain no-repeat;
   content: "";
 }
