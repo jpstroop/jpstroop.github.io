@@ -1,5 +1,6 @@
 ---
-import Site from "./Site.astro";
+import ToolPage from "./ToolPage.astro";
+import type { PageTool } from "./ToolPage.astro";
 
 export interface Source {
   citation: string;
@@ -8,16 +9,14 @@ export interface Source {
 
 interface Props {
   title: string;
-  tool: { name: string; href: string };
+  tool: PageTool;
   sources: ReadonlyArray<Source>;
 }
 
 const { title, tool, sources } = Astro.props;
 ---
 
-<Site title={title}>
-  <p class="crumbs"><a href="/dtaw/">Digital Tools for Analog Woodworkers</a> / <a href={tool.href}>{tool.name}</a></p>
-  <h1>{title}</h1>
+<ToolPage title={title} tool={tool}>
   <slot />
   <ul class="sources">
     {
@@ -30,14 +29,9 @@ const { title, tool, sources } = Astro.props;
       ))
     }
   </ul>
-</Site>
+</ToolPage>
 
 <style>
-.crumbs {
-  margin: 0 0 1rem;
-  color: var(--muted);
-}
-
 .sources {
   display: grid;
   gap: 1rem;
