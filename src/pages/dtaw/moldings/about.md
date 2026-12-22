@@ -1,6 +1,6 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: Molding Profile Designer Help and About
+title: "Molding Profile Designer: Help and About"
 tool:
   name: Molding Profile Designer
   href: /dtaw/moldings/
