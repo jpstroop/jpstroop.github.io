@@ -2,20 +2,26 @@
 import Site from "./Site.astro";
 import type { Icons } from "./Site.astro";
 
+/** A link in the bar above a tool, to a page about it. */
+export interface ToolLink {
+  label: string;
+  href: string;
+}
+
 interface Props {
   title: string;
-  bibliography: string;
+  link: ToolLink;
   icons: Icons;
   mark: string;
 }
 
-const { title, bibliography, icons, mark } = Astro.props;
+const { title, link, icons, mark } = Astro.props;
 ---
 
 <Site title={title} wide themeSwitch={false} icons={icons}>
   <nav class="tool-nav">
     <a href="/dtaw/">Digital Tools for Analog Woodworkers</a>
-    <a href={bibliography}>Bibliography</a>
+    <a href={link.href}>{link.label}</a>
   </nav>
   <div class="tool" style={`--tool-mark: url("${mark}")`}>
     <slot />

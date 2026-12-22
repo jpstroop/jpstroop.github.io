@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="124" viewBox="0 0 192 124"><style>
+svg{--ink:#16202a;--muted:#4a5566;--wood:#eadfcb;--warn:#8a4b08;--panel:#ffffff;--line:#dadad4}
+@media (prefers-color-scheme:dark){svg{--ink:#e4e8ee;--muted:#a3adbb;--wood:#4a3e2e;--warn:#e3a64e;--panel:#1b1f24;--line:#2f353e}}
+.panel{fill:var(--panel);stroke:var(--line)}
+.wood{fill:var(--wood);stroke:none}
+.edge{fill:none;stroke:var(--ink);stroke-width:1.5}
+.face{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4}
+.uncut{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3;opacity:.5}
+.about-outline{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.cut-spot{fill:none;stroke:var(--warn);stroke-width:2}
+.caption{fill:var(--muted);font:12px Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.code{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace}</style><rect class="panel" x="0.5" y="0.5" width="191" height="123" rx="6"/><path class="uncut" d="M32.00 64.00 L32.00 32.00 L96.00 32.00"></path><path class="wood" d="M32.00 96.00 L32.00 64.00 A32.00 32.00 0 0 1 64.00 32.00 A32.00 32.00 0 0 1 96.00 64.00 L96.00 32.00 L160.00 32.00 L160.00 96.00 Z"></path><path class="edge" d="M32.00 96.00 L32.00 64.00"></path><path class="face" d="M96.00 32.00 L160.00 32.00"></path><path class="about-outline" d="M32.00 64.00 A32.00 32.00 0 0 1 64.00 32.00 A32.00 32.00 0 0 1 96.00 64.00 L96.00 32.00"></path><text class="caption" x="32" y="115"><tspan class="code">B</tspan></text></svg>
