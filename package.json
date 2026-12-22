@@ -19,7 +19,7 @@
     "@astrojs/react": "^7.1.9",
     "dovetail-designer": "github:jpstroop/dovetail_designer#v0.21.0",
     "dtaw-common": "github:jpstroop/dtaw-common#v0.7.1",
-    "molding-designer": "github:jpstroop/molding_designer#v0.18.0",
+    "molding-designer": "github:jpstroop/molding_designer#v0.19.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
