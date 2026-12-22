@@ -128,9 +128,9 @@ A cove, scotia or reverse ogee ends straight up at its inner end. A quirk inward
 
 ![Drawing of B](/dtaw/moldings/about/bead-without-quirk.svg)
 
-A bead is at most a half circle (p.&nbsp;403), and at a half circle its inner side ends straight down. Against the board face, or beside an element that stands higher, that leaves no quirk beside the bead, only a crevice with no width. A side-bead plane always leaves a quirk on the inner side of the bead (Hack 1999; Pavlak 2025). Put a quirk inward of the bead (QB), or make the bead lower than a half circle. One side of the crevice is a curve, so it gets no ring.
+A bead is at most a half circle (p.&nbsp;403), and at a half circle its inner side ends straight down. Against the board face, or beside an element that stands higher, that leaves no quirk beside the bead, only a crevice with no width. A side-bead plane always leaves a quirk on the inner side of the bead (Hack 1999). Put a quirk inward of the bead (QB), or make the bead lower than a half circle. One side of the crevice is a curve, so it gets no ring.
 
-*The half circle is Whelan’s, and the quirk beside a side bead is Hack’s and Pavlak’s. That a bead needs one is our own reasoning.* {.basis}
+*The half circle is Whelan’s, and the quirk beside a side bead is Hack’s. That a bead needs one is our own reasoning.* {.basis}
 
 ## Sources {#sources}
 
