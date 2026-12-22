@@ -73,4 +73,10 @@ const { title, link, icons, mark } = Astro.props;
     padding: 12px 12px 0;
   }
 }
+
+@media print {
+  .tool-nav {
+    display: none;
+  }
+}
 </style>
