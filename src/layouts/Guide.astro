@@ -105,13 +105,13 @@ const contents = headings.filter((heading) => heading.depth === 2);
   scroll-margin-top: 1rem;
 }
 
-.guide :global(img) {
+.guide :global(:is(img, svg)) {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-.guide :global(p:has(> img)) {
+.guide :global(p:has(> :is(img, svg))) {
   margin: 0.5rem 0 0.625rem;
 }
 

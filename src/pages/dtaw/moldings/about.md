@@ -74,7 +74,7 @@ The drawings below use the starting sizes unless they say otherwise. They show e
 
 ### A wall with no wood in it {#wall}
 
-![Drawing of FQdF](/dtaw/moldings/about/wall.svg)
+![Drawing of FQdF](../../../figures/moldings/wall.svg)
 
 The outline goes straight up, then straight back down the same line. There’s no wood between the two walls, so the plane cuts one groove where the drawing shows a wall. Here the fillet on the edge side of the quirk is dropped, so the step up from it stands on the quirk’s wall down.
 
@@ -82,7 +82,7 @@ The outline goes straight up, then straight back down the same line. There’s n
 
 ### A groove with no width {#groove}
 
-![Drawing of FQF, with the quirk’s bottom width at 0″](/dtaw/moldings/about/groove.svg)
+![Drawing of FQF, with the quirk’s bottom width at 0″](../../../figures/moldings/groove.svg)
 
 The outline goes straight down, then straight back up, with no width between. No iron is that thin, so no plane can reach the bottom. A quirk with its bottom width at 0″ does this beside a fillet, a half circle bead or the edge side of an ovolo. Inward of an ovolo it doesn’t: there the quirk is cut by carrying the ovolo’s curve on below the surface, which gives it its width (pp.&nbsp;395–96).
 
@@ -90,7 +90,7 @@ The outline goes straight down, then straight back up, with no width between. No
 
 ### A feather edge {#feather-edge}
 
-![Drawing of SQF](/dtaw/moldings/about/feather-edge.svg)
+![Drawing of SQF](../../../figures/moldings/feather-edge.svg)
 
 A curve runs up to the vertical and a wall drops straight back down beside it, or a wall rises and a curve drops straight down from its top. That leaves a sliver of wood that thins to nothing and breaks off. Here a scotia starts straight down right after the quirk’s wall up.
 
@@ -102,7 +102,7 @@ The designer always runs the curve of an ovolo, cove, scotia or reverse ogee to 
 
 #### Two quirks side by side {#two-quirks}
 
-![Drawing of FQQF](/dtaw/moldings/about/two-quirks.svg)
+![Drawing of FQQF](../../../figures/moldings/two-quirks.svg)
 
 Whelan’s quirk is one narrow groove at the inner end of a molding or between two other elements (pp.&nbsp;395–96). Two quirks in a row leave a wall with no wood between them, so the plane cuts one wider groove while the name lists two quirks. Put an element between them, or use one wider quirk. Two quirks back to back across the center line, with no center element, do the same.
 
@@ -110,7 +110,7 @@ Whelan’s quirk is one narrow groove at the inner end of a molding or between t
 
 #### A raised quirk {#raised-quirk}
 
-![Drawing of FrQV](/dtaw/moldings/about/raised-quirk.svg)
+![Drawing of FrQV](../../../figures/moldings/raised-quirk.svg)
 
 A quirk’s inner side is a wall straight up. Raising the quirk adds a wall straight back down on the same line, with no wood between them, so what the plane cuts is only a quirk with one side lower. Drop the quirk, or leave it level.
 
@@ -118,7 +118,7 @@ A quirk’s inner side is a wall straight up. Raising the quirk adds a wall stra
 
 #### A quirk beside the top of a cove {#quirk-by-cove}
 
-![Drawing of FQC](/dtaw/moldings/about/quirk-by-cove.svg)
+![Drawing of FQC](../../../figures/moldings/quirk-by-cove.svg)
 
 A cove, scotia or reverse ogee ends straight up at its inner end. A quirk inward of it drops straight down from the same point, which leaves a feather edge as deep as the quirk. A quirk is cut by carrying a convex curve on below the surface (pp.&nbsp;395–96), and beside a concave end there is no curve to carry. A quirk on the edge side of a cove, or inward of a beak, is fine, because those ends are level. This is a feather edge, so it gets no ring.
 
@@ -126,7 +126,7 @@ A cove, scotia or reverse ogee ends straight up at its inner end. A quirk inward
 
 #### A half circle bead with no quirk {#bead-without-quirk}
 
-![Drawing of B](/dtaw/moldings/about/bead-without-quirk.svg)
+![Drawing of B](../../../figures/moldings/bead-without-quirk.svg)
 
 A bead is at most a half circle (p.&nbsp;403), and at a half circle its inner side ends straight down. Against the board face, or beside an element that stands higher, that leaves no quirk beside the bead, only a crevice with no width. A side-bead plane always leaves a quirk on the inner side of the bead (Hack 1999). Put a quirk inward of the bead (QB), or make the bead lower than a half circle. One side of the crevice is a curve, so it gets no ring.
 
