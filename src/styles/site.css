@@ -31,15 +31,10 @@ code {
   font-family: var(--mono);
 }
 
-main {
+body > main:not(.wide) {
   max-width: var(--measure);
   margin: 0 auto;
   padding: 2rem 1.25rem 3rem;
-}
-
-main.wide {
-  max-width: none;
-  padding: 0;
 }
 
 @media print {
