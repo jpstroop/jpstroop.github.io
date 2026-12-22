@@ -66,9 +66,9 @@ It names and codes each profile by John Whelan’s systematic naming, from *The 
 
 ## Why some shapes can’t be cut {#cannot-cut}
 
-You can put elements in any order, at any size and step, so the designer can draw shapes no plane can cut. Each one is a place where the outline turns straight back on itself, where two vertical lines meet: at a step, a quirk’s wall, the board edge or the board face. That happens in three ways.
+You can put elements in any order, at any size and step, so you can draw shapes no plane can cut. Each one is a place where the outline turns straight back on itself, where two vertical lines meet: at a step, a quirk’s wall, the board edge or the board face. That happens in three ways.
 
-A ring on the drawing marks a spot where both lines are straight walls: a wall with no wood in it, or a groove with no width. The card of its element says which. Where one of the two is a curve, the designer doesn’t ring it, since those spots are common and usually cut close to the drawing. Nothing is blocked: a profile is often wrong partway through, and the ring goes as soon as a change fixes it.
+A ring on the drawing marks a spot where both lines are straight walls: a wall with no wood in it, or a groove with no width. The card of its element says which. Where one of the two is a curve, there’s no ring, since those spots are common and usually cut close to the drawing. Nothing is blocked: a profile is often wrong partway through, and the ring goes as soon as a change fixes it.
 
 The drawings below use the starting sizes unless they say otherwise. They show each problem, not any historical molding.
 
