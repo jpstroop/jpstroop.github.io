@@ -37,6 +37,7 @@ It names and codes each profile by John Whelan’s systematic naming, from *The 
 - Drag an element to pick it up. A blue line shows where it will go. Let go over the profile or the sequence to place it; let go anywhere else, or press Escape, to leave it.
 - Drag the round step handle, left of the selected element, up or down to raise or drop it, or use its Step slider.
 - The selected element has handles on the sides that move as it grows. Drag one out to enlarge it or in to shrink it. Dragging the corner keeps its proportions, as does holding Shift or ⌘ while dragging a side.
+- On a one-sided profile, nothing rises above the board face. A handle or slider that reaches it stops and turns red. Adding, moving or removing an element may lower a step to fit.
 - With a finger, drag the round knobs outside the selected element to resize it or set its step, and drag inside it to move it.
 - On a phone, the selected element’s card is under the drawing. The numbered buttons above it, such as 01 F, select another element, and Done goes back to the palette.
 - Delete or Backspace removes the selected element; Escape deselects it. The remove button on an element’s card also takes it out; tap an empty spot to deselect it.
