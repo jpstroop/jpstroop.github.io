@@ -22,13 +22,13 @@ anchors:
   - sources
 ---
 
-## About the designer {#about}
+## About {#about}
 
 The Molding Profile Designer is for working out molding profiles to cut with hand planes. Build a profile from the thirteen elements in the palette, set each one’s size and step, and print a full-size template to work to.
 
-The designer names and codes each profile by John Whelan’s systematic naming, from *The Wooden Plane* (1993, appendix 2). Page numbers here are to that book unless another source is named. The sources are listed at the end.
+It names and codes each profile by John Whelan’s systematic naming, from *The Wooden Plane* (1993, appendix 2). Page numbers here are to that book unless another source is named. The sources are listed at the end.
 
-## Using the designer {#using}
+## Use {#using}
 
 ### Editing {#editing}
 
@@ -70,7 +70,7 @@ You can put elements in any order, at any size and step, so the designer can dra
 
 A ring on the drawing marks a spot where both lines are straight walls: a wall with no wood in it, or a groove with no width. The card of its element says which. Where one of the two is a curve, the designer doesn’t ring it, since those spots are common and usually cut close to the drawing. Nothing is blocked: a profile is often wrong partway through, and the ring goes as soon as a change fixes it.
 
-The drawings below use the designer’s starting sizes unless they say otherwise. They show each problem, not any historical molding.
+The drawings below use the starting sizes unless they say otherwise. They show each problem, not any historical molding.
 
 ### A wall with no wood in it {#wall}
 
