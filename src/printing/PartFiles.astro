@@ -11,7 +11,20 @@ interface Props {
 const { parts } = Astro.props;
 ---
 
-<ModelViewer client:load models={parts} />
+<div>
+  <p role="status"></p>
+  <script is:inline>
+    {
+      const viewer = document.currentScript.parentElement;
+      viewer.addEventListener("astro:hydration-error", () => {
+        viewer.querySelector("astro-island").remove();
+        viewer.querySelector("[role=status]").textContent =
+          "The 3D view isn’t available, because its script didn’t load. The downloads still work.";
+      });
+    }
+  </script>
+  <ModelViewer client:load models={parts} />
+</div>
 <noscript><p>The 3D view isn’t available, because it needs scripts. The downloads still work.</p></noscript>
 
 <h2>Downloads</h2>
