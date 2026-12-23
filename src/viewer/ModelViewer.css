@@ -53,6 +53,12 @@
   width: 100%;
 }
 
+@media (max-width: 360px) {
+  .model-viewer .dtaw-segment {
+    padding-inline: var(--space-2);
+  }
+}
+
 @media (scripting: none) {
   .model-viewer {
     display: none;
