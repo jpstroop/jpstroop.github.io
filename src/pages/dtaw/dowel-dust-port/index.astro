@@ -1,4 +1,6 @@
 ---
+import { Picture } from "astro:assets";
+import boltedDown from "../../../figures/dowel-dust-port/bolted-down.jpg";
 import ToolPage from "../../../layouts/ToolPage.astro";
 import PartFiles from "../../../printing/PartFiles.astro";
 import { printedPart } from "../../../printing/printedPart";
@@ -13,6 +15,17 @@ const files = "/dtaw/dowel-dust-port/dowel_dust_port";
   <p>
     This is my own design. Veritas didn’t make or endorse it.
   </p>
+
+  <Picture
+    class="photo"
+    src={boltedDown}
+    alt="The black dust port bolted to a wooden board, with its wide mouth up against a dowel maker and a ribbed black hose running out the back. Orange clamps hold the board down."
+    formats={["avif"]}
+    width={640}
+    widths={[360, 640, 760, 1080, 1280]}
+    sizes="(min-width: 42.5rem) 40rem, calc(100vw - 2.5rem)"
+    priority
+  />
 
   <PartFiles
     parts={[
@@ -39,3 +52,14 @@ const files = "/dtaw/dowel-dust-port/dowel_dust_port";
     The files are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so use them however you like. The script that makes them, which you can change for other hose sizes, is in <a href="https://github.com/jpstroop/dtaw-jigs">dtaw-jigs</a> on GitHub.
   </p>
 </ToolPage>
+
+<style>
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  outline: 1px solid var(--line);
+}
+</style>
