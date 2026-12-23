@@ -1,13 +1,12 @@
 ---
-import Site from "../../../layouts/Site.astro";
+import ToolPage from "../../../layouts/ToolPage.astro";
 import PartFiles from "../../../printing/PartFiles.astro";
 import { printedPart } from "../../../printing/printedPart";
 
 const files = "/dtaw/dowel-dust-port/dowel_dust_port";
 ---
 
-<Site title="Dust Port for the Veritas Dowel Maker">
-  <h1>Dust Port for the Veritas Dowel Maker</h1>
+<ToolPage title="Dust Port for the Veritas Dowel Maker" tool={{ name: "3D Prints", href: "/dtaw/prints/" }}>
   <p>
     A 3D-printed port that connects a vacuum hose to the Veritas dowel maker. It bolts to the board that the dowel maker sits on, with the mouth facing the cutter and the hose out the back.
   </p>
@@ -32,9 +31,6 @@ const files = "/dtaw/dowel-dust-port/dowel_dust_port";
 
   <h2>Printing</h2>
   <p>
-    My original print of this port works. I’ve rebuilt the files since, and I haven’t printed the new ones yet.
-  </p>
-  <p>
     The files are in millimeters. Print at 100%, and leave each part the way it loads, standing on the hose end. They shouldn’t need supports.
   </p>
 
@@ -42,4 +38,4 @@ const files = "/dtaw/dowel-dust-port/dowel_dust_port";
   <p>
     The files are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so use them however you like. The script that makes them, which you can change for other hose sizes, is in <a href="https://github.com/jpstroop/dtaw-jigs">dtaw-jigs</a> on GitHub.
   </p>
-</Site>
+</ToolPage>

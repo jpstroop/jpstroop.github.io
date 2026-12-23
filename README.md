@@ -15,7 +15,7 @@ npm run dev
 
 ## Marks and icons
 
-The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, with sign-in images for later use. `brand/site-s2/` holds an alternative mark with the same set of files, not used on the site. The molding designer's mark and icons are in `public/dtaw/moldings/`, and the dovetail designer's are in `public/dtaw/dovetails/`. Its `mark-small.svg` is drawn for small sizes, and the page uses it as the favicon and in the heading. The Dovetails-CLI mark is in `public/dtaw/dovetails-cli/`. The dovetail markers' mark is `public/dtaw/dovetail-markers/mark.svg`, and the dust port's is `public/dtaw/dowel-dust-port/mark.svg`.
+The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, with sign-in images for later use. `brand/site-s2/` holds an alternative mark with the same set of files, not used on the site. The molding designer's mark and icons are in `public/dtaw/moldings/`, and the dovetail designer's are in `public/dtaw/dovetails/`. Its `mark-small.svg` is drawn for small sizes, and the page uses it as the favicon and in the heading. The Dovetails-CLI mark is in `public/dtaw/dovetails-cli/`. The 3D Prints mark is `public/dtaw/prints/mark.svg`. The dovetail markers' mark is `public/dtaw/dovetail-markers/mark.svg`, and the dust port's is `public/dtaw/dowel-dust-port/mark.svg`.
 
 ## Files for printing
 
@@ -26,6 +26,12 @@ The STL and STEP files for the dovetail markers, in `public/dtaw/dovetail-marker
 3. Run `npm run build` and `npm run preview`, and check the 3D view and downloads on both pages.
 
 To add a part, put its STL and STEP files in its page's folder under `public/dtaw/`, with names that differ only in the ending, and add a `printedPart` entry to the list in that page, `src/pages/dtaw/dovetail-markers/index.astro` or `src/pages/dtaw/dowel-dust-port/index.astro`.
+
+The [3D Prints](https://jopast.io/dtaw/prints/) page lists the print projects. To add one:
+
+1. Put its STL and STEP files and its `mark.svg` in a new folder, `public/dtaw/<project>/`.
+2. Add its page, `src/pages/dtaw/<project>/index.astro`, on the model of the dust port's.
+3. Add its name, description, address and mark to the `projects` list in `src/pages/dtaw/prints/index.astro`.
 
 ## Updating the designers
 

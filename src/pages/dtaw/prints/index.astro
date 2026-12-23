@@ -1,0 +1,24 @@
+---
+import Cards from "../../../layouts/Cards.astro";
+import Site from "../../../layouts/Site.astro";
+
+const projects = [
+  {
+    name: "Dovetail Markers",
+    description: "Print markers for tracing dovetail lines, in slopes of 1:5, 1:6, 1:7 and 1:8.",
+    href: "/dtaw/dovetail-markers/",
+    mark: "/dtaw/dovetail-markers/mark.svg",
+  },
+  {
+    name: "Dust Port for the Veritas Dowel Maker",
+    description: "Print my own design for connecting a vacuum hose to the dowel maker.",
+    href: "/dtaw/dowel-dust-port/",
+    mark: "/dtaw/dowel-dust-port/mark.svg",
+  },
+];
+---
+
+<Site title="3D Prints">
+  <h1>3D Prints</h1>
+  <Cards cards={projects} />
+</Site>

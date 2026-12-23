@@ -1,4 +1,5 @@
 ---
+import Cards from "../../layouts/Cards.astro";
 import Site from "../../layouts/Site.astro";
 
 const tools = [
@@ -22,73 +23,16 @@ const tools = [
     mark: "/dtaw/dovetails-cli/mark.svg",
   },
   {
-    name: "Dovetail Markers",
-    description: "Print markers for tracing dovetail lines, in slopes of 1:5, 1:6, 1:7 and 1:8.",
-    href: "/dtaw/dovetail-markers/",
-    mark: "/dtaw/dovetail-markers/mark.svg",
-  },
-  {
-    name: "Dust Port for the Veritas Dowel Maker",
-    description: "Print my own design for connecting a vacuum hose to the dowel maker.",
-    href: "/dtaw/dowel-dust-port/",
-    mark: "/dtaw/dowel-dust-port/mark.svg",
+    name: "3D Prints",
+    description: "Useful STL and STEP files.",
+    href: "/dtaw/prints/",
+    mark: "/dtaw/prints/mark.svg",
   },
 ];
 ---
 
 <Site title="Digital Tools for Analog Woodworkers" home>
-  <ul class="cards">
-    {
-      tools.map((tool) => (
-        <li class="card">
-          <img src={tool.mark} width="40" height="40" alt="" />
-          <div>
-            <h3>
-              <a href={tool.href}>{tool.name}</a>
-            </h3>
-            <p>{tool.description}</p>
-          </div>
-        </li>
-      ))
-    }
-  </ul>
+  <Cards cards={tools} />
 
   <p>Questions, bugs, or ideas: <a href="mailto:dtaw@jopast.io">dtaw@jopast.io</a></p>
 </Site>
-
-<style>
-.cards {
-  display: grid;
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-.card {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-.card:hover,
-.card:focus-within {
-  border-color: var(--brand-blue);
-}
-
-.card img {
-  flex: none;
-}
-
-.card h3 {
-  margin: 0 0 0.25rem;
-}
-
-.card p {
-  margin: 0;
-  color: var(--muted);
-}
-</style>

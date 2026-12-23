@@ -1,13 +1,12 @@
 ---
-import Site from "../../../layouts/Site.astro";
+import ToolPage from "../../../layouts/ToolPage.astro";
 import PartFiles from "../../../printing/PartFiles.astro";
 import { printedPart } from "../../../printing/printedPart";
 
 const files = "/dtaw/dovetail-markers/dovetail_marker";
 ---
 
-<Site title="Dovetail Markers">
-  <h1>Dovetail Markers</h1>
+<ToolPage title="Dovetail Markers" tool={{ name: "3D Prints", href: "/dtaw/prints/" }}>
   <p>
     Small 3D-printed markers for tracing dovetail lines, in slopes of 1:5, 1:6, 1:7 and 1:8. A flat base sits on the end of the board, and a tapered plate hangs down the face. Both sides of the plate are at the slope, which is cut into the front as a label. Overall, a marker is 1 1⁄4″ × 1 1⁄2″ × 2″.
   </p>
@@ -27,9 +26,6 @@ const files = "/dtaw/dovetail-markers/dovetail_marker";
 
   <h2>Printing</h2>
   <p>
-    I haven’t printed this version yet, either one marker or all four at once, so print one and check it before making a set.
-  </p>
-  <p>
     The file with all four markers has them separate from each other, and takes about 74 × 87 mm (3″ × 3 1⁄2″) of the plate. It loads the same way up as the single files.
   </p>
   <p>
@@ -43,4 +39,4 @@ const files = "/dtaw/dovetail-markers/dovetail_marker";
   <p>
     The files are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so use them however you like. The scripts that make them, for these and other slopes, are in <a href="https://github.com/jpstroop/dtaw-jigs">dtaw-jigs</a> on GitHub.
   </p>
-</Site>
+</ToolPage>
