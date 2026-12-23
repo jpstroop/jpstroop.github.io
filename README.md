@@ -21,7 +21,7 @@ The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, wi
 
 The STL and STEP files for the dovetail markers, in `public/dtaw/dovetail-markers/`, and for the dust port and its test socket, in `public/dtaw/dowel-dust-port/`, are unchanged copies from [dtaw-jigs](https://github.com/jpstroop/dtaw-jigs) at commit `1f71a00`. To update them:
 
-1. Copy the new files over the old ones, keeping the names, such as `dovetail_marker_1-5.stl`. The 3D view reads only binary STL.
+1. Copy the new files over the old ones, keeping the names, such as `dovetail_marker_1-5.stl`, or `dovetail_markers.stl` for all four markers in one file. The 3D view reads only binary STL.
 2. Change the commit named here.
 3. Run `npm run build` and `npm run preview`, and check the 3D view and downloads on both pages.
 
