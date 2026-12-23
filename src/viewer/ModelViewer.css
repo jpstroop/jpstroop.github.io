@@ -31,13 +31,18 @@
 .model-stage p {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-content: center;
-  margin: 0;
-  padding: 1.25rem;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
   color: var(--muted);
   text-align: center;
   pointer-events: none;
+}
+
+.model-stage p:not(:empty) {
+  padding: var(--space-5) 1.25rem;
+  background: var(--panel);
+  border-radius: 8px;
 }
 
 .model-tools {
