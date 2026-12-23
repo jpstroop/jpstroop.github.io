@@ -66,4 +66,4 @@ npm run build
 
 ## License
 
-GNU Affero General Public License, `AGPL-3.0-or-later`. The dovetail markers' and dust port's STL and STEP files are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+GNU Affero General Public License, `AGPL-3.0-or-later`. The dovetail markers' and dust port's STL and STEP files and the dust port's photo, `src/figures/dowel-dust-port/bolted-down.jpg`, are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
