@@ -10,14 +10,25 @@ export interface PageTool {
 interface Props {
   title: string;
   tool: PageTool;
+  /** The address of the logo drawn before the heading. */
+  mark?: string;
 }
 
-const { title, tool } = Astro.props;
+const { title, tool, mark } = Astro.props;
 ---
 
 <Site title={title}>
   <p class="crumbs"><a href="/dtaw/">Digital Tools for Analog Woodworkers</a> / <a href={tool.href}>{tool.name}</a></p>
-  <h1>{title}</h1>
+  {
+    mark === undefined ? (
+      <h1>{title}</h1>
+    ) : (
+      <h1 class="marked">
+        <img src={mark} width="40" height="40" alt="" />
+        <span>{title}</span>
+      </h1>
+    )
+  }
   <slot />
 </Site>
 
@@ -25,5 +36,15 @@ const { title, tool } = Astro.props;
 .crumbs {
   margin: 0 0 1rem;
   color: var(--muted);
+}
+
+.marked {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.marked img {
+  flex: none;
 }
 </style>
