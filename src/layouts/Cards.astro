@@ -1,0 +1,68 @@
+---
+/** A card that links to a page, with its mark, name and short description. */
+export interface Card {
+  name: string;
+  description: string;
+  href: string;
+  mark: string;
+}
+
+interface Props {
+  cards: ReadonlyArray<Card>;
+}
+
+const { cards } = Astro.props;
+---
+
+<ul class="cards">
+  {
+    cards.map((card) => (
+      <li class="card">
+        <img src={card.mark} width="40" height="40" alt="" />
+        <div>
+          <h3>
+            <a href={card.href}>{card.name}</a>
+          </h3>
+          <p>{card.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+.cards {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--brand-blue);
+}
+
+.card img {
+  flex: none;
+}
+
+.card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+</style>
