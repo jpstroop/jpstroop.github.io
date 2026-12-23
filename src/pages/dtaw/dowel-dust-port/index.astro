@@ -1,0 +1,45 @@
+---
+import Site from "../../../layouts/Site.astro";
+import PartFiles from "../../../printing/PartFiles.astro";
+import { printedPart } from "../../../printing/printedPart";
+
+const files = "/dtaw/dowel-dust-port/dowel_dust_port";
+---
+
+<Site title="Dust Port for the Veritas Dowel Maker">
+  <h1>Dust Port for the Veritas Dowel Maker</h1>
+  <p>
+    A 3D-printed port that connects a vacuum hose to the Veritas dowel maker. It bolts to the board that the dowel maker sits on, with the mouth facing the cutter and the hose out the back.
+  </p>
+  <p>
+    This is my own design. Veritas didn’t make or endorse it.
+  </p>
+
+  <PartFiles
+    parts={[
+      printedPart("Dust port", files),
+      printedPart("Test socket", `${files}_test_socket`),
+    ]}
+  />
+
+  <h2>Size</h2>
+  <p>
+    The port is made for a hose cuff 28.8 mm across the outside, about 1 1⁄8″. Print the test socket first and try it on your hose. It is only the hose socket on a small foot.
+  </p>
+  <p>
+    Two flanges each have a slot for a 5⁄16″ bolt, and the slots are 70 mm apart, center to center. Overall, the port is 119.8 mm wide, 69.85 mm high and 110 mm front to back.
+  </p>
+
+  <h2>Printing</h2>
+  <p>
+    My original print of this port works. I’ve rebuilt the files since, and I haven’t printed the new ones yet.
+  </p>
+  <p>
+    The files are in millimeters. Print at 100%, and leave each part the way it loads, standing on the hose end. They shouldn’t need supports.
+  </p>
+
+  <h2>License</h2>
+  <p>
+    The files are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so use them however you like. The script that makes them, which you can change for other hose sizes, is in <a href="https://github.com/jpstroop/dtaw-jigs">dtaw-jigs</a> on GitHub.
+  </p>
+</Site>

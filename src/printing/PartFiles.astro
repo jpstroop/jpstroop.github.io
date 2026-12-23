@@ -1,0 +1,93 @@
+---
+import { ModelViewer } from "../viewer/ModelViewer";
+import { fileSize } from "./printedPart";
+import type { PrintedPart } from "./printedPart";
+
+interface Props {
+  /** The parts, in the order they are listed. The viewer starts with the first. */
+  parts: readonly [PrintedPart, ...ReadonlyArray<PrintedPart>];
+}
+
+const { parts } = Astro.props;
+---
+
+<div>
+  <p role="status"></p>
+  <script is:inline>
+    {
+      const viewer = document.currentScript.parentElement;
+      viewer.addEventListener("astro:hydration-error", () => {
+        viewer.querySelector("astro-island").remove();
+        viewer.querySelector("[role=status]").textContent =
+          "The 3D view isn’t available, because its script didn’t load. The downloads still work.";
+      });
+    }
+  </script>
+  <ModelViewer client:load models={parts} />
+</div>
+<noscript><p>The 3D view isn’t available, because it needs scripts. The downloads still work.</p></noscript>
+
+<h2>Downloads</h2>
+<ul class="parts">
+  {
+    parts.map(({ name, stl, step }) => (
+      <li>
+        <span class="name">{name}</span>
+        {[
+          { kind: "STL", address: stl },
+          { kind: "STEP", address: step },
+        ].map(({ kind, address }) => (
+          <span class="file">
+            <a href={address} download aria-label={`${kind} file, ${name}`}>
+              {kind}
+            </a>{" "}
+            <span class="size">{fileSize(address)}</span>
+          </span>
+        ))}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+.parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parts li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, 7rem);
+  gap: 0.25rem 1rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.parts li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.file {
+  white-space: nowrap;
+}
+
+.size {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+@media (max-width: 480px) {
+  .parts li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .name {
+    grid-column: 1 / -1;
+  }
+}
+</style>
