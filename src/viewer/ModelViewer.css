@@ -1,0 +1,55 @@
+.model-viewer {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  margin: 1.5rem 0;
+}
+
+.model-stage {
+  position: relative;
+  width: 100%;
+  height: min(26rem, 60svh);
+}
+
+.model-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--panel);
+  border-radius: 8px;
+  outline: 1px solid var(--line);
+  fill: light-dark(#5b8fe0, #5d92e6);
+  stroke: light-dark(#16202a, #0b1420);
+  cursor: grab;
+  touch-action: none;
+}
+
+.model-stage canvas:active {
+  cursor: grabbing;
+}
+
+.model-stage p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 1.25rem;
+  color: var(--muted);
+  text-align: center;
+  pointer-events: none;
+}
+
+.model-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+@media (scripting: none) {
+  .model-viewer {
+    display: none;
+  }
+}
