@@ -30,8 +30,17 @@ To add a part, put its STL and STEP files in its page's folder under `public/dta
 The [3D Prints](https://jopast.io/dtaw/prints/) page lists the print projects. To add one:
 
 1. Put its STL and STEP files and its `mark.svg` in a new folder, `public/dtaw/<project>/`.
-2. Add its page, `src/pages/dtaw/<project>/index.astro`, on the model of the dust port's.
+2. Add its page, `src/pages/dtaw/<project>/index.astro`, on the model of the dust port's. A [photo](#photos) is optional.
 3. Add its name, description, address and mark to the `projects` list in `src/pages/dtaw/prints/index.astro`.
+
+## Photos
+
+The dust port's photo is `src/figures/dowel-dust-port/bolted-down.jpg`. The build resizes it for the page and removes the metadata from the published copies, but not from the original, which is public in this repository. To replace it, copy a new file over it and update the alt text in `src/pages/dtaw/dowel-dust-port/index.astro`. To add a photo to another page:
+
+1. Put it in `src/figures/<project>/`, at least 1280 pixels wide.
+2. Import it in the page, and copy the `Picture` element and the `.photo` style from the dust port's page. Write new alt text, and leave out `priority` unless the photo is near the top.
+
+Remove camera and location data from any photo before you commit it.
 
 ## Updating the designers
 
