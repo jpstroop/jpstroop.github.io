@@ -64,6 +64,12 @@ npm run build
 
 `npm ls three` should mark the designer's copy `deduped`. Commit and push the same two files.
 
+## Updating other dependencies
+
+Dependabot checks the other npm packages once a month and puts every update, major versions included, in one pull request. Security fixes come in separate pull requests as they are released. Nothing builds these pull requests, so run `npm run build` on the branch before you merge it.
+
+`.github/dependabot.yml` ignores the two designers, `dtaw-common`, `three` and `@types/three`. Update those as described in [Updating the designers](#updating-the-designers).
+
 ## License
 
 GNU Affero General Public License, `AGPL-3.0-or-later`. The dovetail markers' and dust port's STL and STEP files and the dust port's photo, `src/figures/dowel-dust-port/bolted-down.jpg`, are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

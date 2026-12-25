@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      version-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: dovetail-designer
+      - dependency-name: molding-designer
+      - dependency-name: dtaw-common
+      - dependency-name: three
+      - dependency-name: "@types/three"
