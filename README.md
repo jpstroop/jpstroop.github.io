@@ -66,7 +66,7 @@ npm run build
 
 ## Updating other dependencies
 
-Dependabot checks the other npm packages once a month and puts every update, major versions included, in one pull request. Security fixes come in separate pull requests as they are released. Nothing builds these pull requests, so run `npm ci` and then `npm run build` on the branch before you merge it.
+Dependabot checks the other npm packages once a month and puts every update, major versions included, in one pull request. Security fixes come in separate pull requests as they are released. The `build` check builds the site on every pull request. Make sure it passed before you merge, because GitHub doesn't block the merge when it fails.
 
 `.github/dependabot.yml` ignores the two designers, `dtaw-common`, `three` and `@types/three`. Update those as described in [Updating the designers](#updating-the-designers).
 
