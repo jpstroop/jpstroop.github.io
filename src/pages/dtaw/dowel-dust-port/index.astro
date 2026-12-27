@@ -4,8 +4,6 @@ import boltedDown from "../../../figures/dowel-dust-port/bolted-down.jpg";
 import ToolPage from "../../../layouts/ToolPage.astro";
 import PartFiles from "../../../printing/PartFiles.astro";
 import { printedPart } from "../../../printing/printedPart";
-
-const files = "/dtaw/dowel-dust-port/dowel_dust_port";
 ---
 
 <ToolPage title="Dust Port for the Veritas Dowel Maker" tool={{ name: "3D Prints", href: "/dtaw/prints/" }} mark="/dtaw/dowel-dust-port/mark.svg">
@@ -24,16 +22,11 @@ const files = "/dtaw/dowel-dust-port/dowel_dust_port";
     priority
   />
 
-  <PartFiles
-    parts={[
-      printedPart("Dust port", files),
-      printedPart("Test socket", `${files}_test_socket`),
-    ]}
-  />
+  <PartFiles parts={[printedPart("Dust port", "/dtaw/dowel-dust-port/dowel_dust_port")]} />
 
   <h2>Size</h2>
   <p>
-    The port is made for a vacuum hose cuff with a 1 1⁄8″ outside diameter (28.8 mm). Print the test socket first and try it on your hose. It is only the hose socket on a small foot.
+    The port is made for a vacuum hose cuff with a 1 1⁄8″ outside diameter (28.8 mm).
   </p>
   <p>
     Two flanges each have a slot for a 5⁄16″ bolt, and the slots are about 2 3⁄4″ (70 mm) apart, center to center. Overall, the port is about 4 3⁄4″ (119.8 mm) wide, 2 3⁄4″ (69.85 mm) high and about 4 5⁄16″ (110 mm) front to back.
@@ -46,7 +39,7 @@ const files = "/dtaw/dowel-dust-port/dowel_dust_port";
 
   <h2>License</h2>
   <p>
-    The files and the photo are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so use them however you like. The script that makes the files, which you can change for other hose sizes, is in <a href="https://github.com/jpstroop/dtaw-jigs">dtaw-jigs</a> on GitHub.
+    The files and the photo are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so use them however you like. The files come from a FreeCAD drawing, which is in <a href="https://github.com/jpstroop/dtaw-jigs">dtaw-jigs</a> on GitHub, along with a script for other hose sizes.
   </p>
 </ToolPage>
 

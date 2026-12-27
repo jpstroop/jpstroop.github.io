@@ -19,13 +19,13 @@ The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, wi
 
 ## Files for printing
 
-The STL and STEP files for the dovetail markers, in `public/dtaw/dovetail-markers/`, and for the dust port and its test socket, in `public/dtaw/dowel-dust-port/`, are unchanged copies from [dtaw-jigs](https://github.com/jpstroop/dtaw-jigs) at commit `1f71a00`. To update them:
+The STL and STEP files for the dovetail markers, in `public/dtaw/dovetail-markers/`, and for the dust port, in `public/dtaw/dowel-dust-port/`, are unchanged copies from [dtaw-jigs](https://github.com/jpstroop/dtaw-jigs) at commit `2dab2c3`, where they are exported from FreeCAD drawings. So is `dovetail_markers.3mf`, an OrcaSlicer project with all four markers. To update them:
 
-1. Copy the new files over the old ones, keeping the names, such as `dovetail_marker_1-5.stl`, or `dovetail_markers.stl` for all four markers in one file. The 3D view reads only binary STL.
+1. Copy the new files over the old ones, keeping the names, such as `dovetail_marker_1-5.stl`, or `dovetail_markers.3mf` for all four markers in one file. When a marker changes, update the 3MF too. The 3D view reads only binary STL, so it doesn't show the 3MF.
 2. Change the commit named here.
 3. Run `npm run build` and `npm run preview`, and check the 3D view and downloads on both pages.
 
-To add a part, put its STL and STEP files in its page's folder under `public/dtaw/`, with names that differ only in the ending, and add a `printedPart` entry to the list in that page, `src/pages/dtaw/dovetail-markers/index.astro` or `src/pages/dtaw/dowel-dust-port/index.astro`.
+To add a part, put its STL and STEP files in its page's folder under `public/dtaw/`, with names that differ only in the ending, and add a `printedPart` entry to the list in that page, `src/pages/dtaw/dovetail-markers/index.astro` or `src/pages/dtaw/dowel-dust-port/index.astro`. To offer a page's parts together in one 3MF file, give `PartFiles` a `set` with its name and address, as the dovetail markers' page does.
 
 The [3D Prints](https://jopast.io/dtaw/prints/) page lists the print projects. To add one:
 
@@ -72,4 +72,4 @@ Dependabot checks the other npm packages on the 1st and 15th of each month and p
 
 ## License
 
-GNU Affero General Public License, `AGPL-3.0-or-later`. The dovetail markers' and dust port's STL and STEP files and the dust port's photo, `src/figures/dowel-dust-port/bolted-down.jpg`, are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+GNU Affero General Public License, `AGPL-3.0-or-later`. The dovetail markers' and dust port's STL, STEP and 3MF files and the dust port's photo, `src/figures/dowel-dust-port/bolted-down.jpg`, are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

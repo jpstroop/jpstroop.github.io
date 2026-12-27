@@ -2,13 +2,27 @@
 import { ModelViewer } from "../viewer/ModelViewer";
 import { fileSize } from "./printedPart";
 import type { PrintedPart } from "./printedPart";
+import type { PrintedSet } from "./printedPart";
 
 interface Props {
   /** The parts, in the order they are listed. The viewer starts with the first. */
   parts: readonly [PrintedPart, ...ReadonlyArray<PrintedPart>];
+  /** The parts in one file, listed last. The viewer doesn't show it. */
+  set?: PrintedSet;
 }
 
-const { parts } = Astro.props;
+const { parts, set } = Astro.props;
+
+const downloads = [
+  ...parts.map(({ name, stl, step }) => ({
+    name,
+    files: [
+      { kind: "STL", address: stl },
+      { kind: "STEP", address: step },
+    ],
+  })),
+  ...(set === undefined ? [] : [{ name: set.name, files: [{ kind: "3MF", address: set.threeMf }] }]),
+];
 ---
 
 <div>
@@ -30,13 +44,10 @@ const { parts } = Astro.props;
 <h2>Downloads</h2>
 <ul class="parts">
   {
-    parts.map(({ name, stl, step }) => (
+    downloads.map(({ name, files }) => (
       <li>
         <span class="name">{name}</span>
-        {[
-          { kind: "STL", address: stl },
-          { kind: "STEP", address: step },
-        ].map(({ kind, address }) => (
+        {files.map(({ kind, address }) => (
           <span class="file">
             <a href={address} download aria-label={`${kind} file, ${name}`}>
               {kind}

@@ -9,6 +9,13 @@ export interface PrintedPart extends ViewedModel {
   readonly step: string;
 }
 
+/** Several parts to print together, with the address of their 3MF file. */
+export interface PrintedSet {
+  /** What the page calls it. */
+  readonly name: string;
+  readonly threeMf: string;
+}
+
 /** A part whose files are at one address with the endings `.stl` and `.step`. */
 export function printedPart(name: string, address: string): PrintedPart {
   return { name, stl: `${address}.stl`, step: `${address}.step` };
