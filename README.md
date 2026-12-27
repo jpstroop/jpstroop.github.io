@@ -19,7 +19,7 @@ The site's mark, favicons, touch icon and web manifest are in `public/dtaw/`, wi
 
 ## Files for printing
 
-The STL and STEP files for the dovetail markers, in `public/dtaw/dovetail-markers/`, and for the dust port, in `public/dtaw/dowel-dust-port/`, are unchanged copies from [dtaw-jigs](https://github.com/jpstroop/dtaw-jigs) at commit `2dab2c3`, where they are exported from FreeCAD drawings. So is `dovetail_markers.3mf`, an OrcaSlicer project with all four markers. To update them:
+The STL and STEP files for the dovetail markers, in `public/dtaw/dovetail-markers/`, and for the dust port, in `public/dtaw/dowel-dust-port/`, are unchanged copies from [dtaw-jigs](https://github.com/jpstroop/dtaw-jigs) at commit `2dab2c3`, where they are exported from FreeCAD drawings. `dovetail_markers.3mf`, an OrcaSlicer project with all four markers, is an unchanged copy too. To update them:
 
 1. Copy the new files over the old ones, keeping the names, such as `dovetail_marker_1-5.stl`, or `dovetail_markers.3mf` for all four markers in one file. When a marker changes, update the 3MF too. The 3D view reads only binary STL, so it doesn't show the 3MF.
 2. Change the commit named here.
