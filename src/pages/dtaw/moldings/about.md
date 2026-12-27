@@ -37,6 +37,7 @@ It names and codes each profile by John Whelan’s systematic naming, from *The 
 - Drag an element to pick it up. A blue line shows where it will go. Let go over the profile or the sequence to place it; let go anywhere else, or press Escape, to leave it.
 - Drag the round step handle, left of the selected element, up or down to raise or drop it, or use its Step slider.
 - The selected element has handles on the sides that move as it grows. Drag one out to enlarge it or in to shrink it. Dragging the corner keeps its proportions, as does holding Shift or ⌘ while dragging a side.
+- An ovolo, cove, scotia or reverse ogee (unless it’s lying) has a Sweep slider. At 90° its curve runs to the vertical; lower it to stop the curve short. Moving the Sweep keeps the curve and changes the element’s size.
 - On a one-sided profile, nothing rises above the board face. A handle or slider that reaches it stops and turns red. Adding, moving or removing an element, or making a profile one-sided, may lower a step to fit.
 - With a finger, drag the round knobs outside the selected element to resize it or set its step, and drag inside it to move it.
 - On a phone, the selected element’s card is under the drawing. The numbered buttons above it, such as 01 F, select another element, and Done goes back to the palette.
@@ -95,7 +96,7 @@ The outline goes straight down, then straight back up, with no width between. No
 
 A curve runs up to the vertical and a wall drops straight back down beside it, or a wall rises and a curve drops straight down from its top. That leaves a sliver of wood that thins to nothing and breaks off. Here a scotia starts straight down right after the quirk’s wall up.
 
-The designer always runs the curve of an ovolo, cove, scotia or reverse ogee to the vertical at one end, though Whelan allows an ovolo or cove of a quarter circle or less (pp.&nbsp;219–21, 395–98). A real cut would stop a little short of the vertical and leave the arris slightly round, close to what is drawn, so a feather edge gets no ring. One of Whelan’s own examples, OVOLO and raised COVE (VrC, pp.&nbsp;395, 400), has one.
+An ovolo, cove, scotia or reverse ogee added from the palette has a Sweep of 90°, which runs its curve to the vertical. Whelan allows an ovolo or cove of a quarter circle or less (pp.&nbsp;219–21, 395–98). Lower the Sweep to draw the curve stopping short, with no feather edge. A real cut would stop a little short of the vertical and leave the arris slightly round, close to what is drawn, so a feather edge gets no ring. One of Whelan’s own examples, OVOLO and raised COVE (VrC, pp.&nbsp;395, 400), has one.
 
 *The quarter circle or less and VrC are Whelan’s. That a feather edge breaks off, and that a real cut stops short of the vertical, is our own reasoning.* {.basis}
 
@@ -121,7 +122,7 @@ A quirk’s inner side is a wall straight up. Raising the quirk adds a wall stra
 
 ![Drawing of FQC](../../../figures/moldings/quirk-by-cove.svg)
 
-A cove, scotia or reverse ogee ends straight up at its inner end. A quirk inward of it drops straight down from the same point, which leaves a feather edge as deep as the quirk. A quirk is cut by carrying a convex curve on below the surface (pp.&nbsp;395–96), and beside a concave end there is no curve to carry. A quirk on the edge side of a cove, or inward of a beak, is fine, because those ends are level. This is a feather edge, so it gets no ring.
+At a Sweep of 90°, a cove, scotia or reverse ogee ends straight up at its inner end. A quirk inward of it drops straight down from the same point, which leaves a feather edge as deep as the quirk. Lower the Sweep to leave wood beside the quirk. A quirk is cut by carrying a convex curve on below the surface (pp.&nbsp;395–96), and beside a concave end there is no curve to carry. A quirk on the edge side of a cove, or inward of a beak, is fine, because those ends are level. This is a feather edge, so it gets no ring.
 
 *How a quirk is cut is Whelan’s. That it leaves a feather edge beside a cove is our own reasoning.* {.basis}
 
